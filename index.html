@@ -5,228 +5,135 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rahul Bomnalli · Software QA Engineer</title>
 <meta name="description" content="Rahul Bomnalli’s portfolio. Software testing, Python projects and experience at Nokia and Samsung Innovation Campus in Bengaluru.">
-<meta name="theme-color" content="#faf9f4">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2068%2048%22%20fill%3D%22none%22%3E%3Cpath%20stroke%3D%22%231c43ac%22%20stroke-width%3D%226%22%20d%3D%22M6%2043V6h14a10%2010%200%200%201%200%2020H6m12%200%2015%2017M39%206h11a9%209%200%200%201%200%2018H39m0%200h14a9%209%200%200%201%200%2018H39V6Z%22%2F%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%2224%22%20r%3D%225.5%22%20fill%3D%22%23ffb122%22%20stroke%3D%22%23faf9f4%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#f8f7f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2044%22%20fill%3D%22none%22%20stroke%3D%22%23bb502e%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%224.6%22%3E%3Cpath%20d%3D%22M5%2035%2013%208h8c12%200%207%2014-2%2014h-7l9%2014M33%208l-8%2028h7c12%200%2014-14%204-14h-6%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
-:root{--blue:#1c43ac;--ink:#152238;--paper:#faf9f4;--line:#d7d9da;--gray:#475364;--serif:Georgia,"Times New Roman",serif}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Segoe UI",Arial,sans-serif}
-.wrap{width:min(86%,1120px);margin:auto}
-a,summary,button{color:inherit;text-underline-offset:5px;cursor:pointer}
-a:hover,summary:hover,button:hover,[aria-current]{color:var(--blue)}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
-button{font:inherit;background:none;border:0;padding:0;text-decoration:underline}
-.skip{position:fixed;top:-70px;background:white;z-index:9}
-.skip:focus{top:8px}
-header{position:sticky;top:0;background:var(--paper);z-index:5}
-.bar,.links,nav,.foot,.location{display:flex;align-items:center}
+:root{--ink:#20211e;--paper:#f8f7f2;--soft:#535652;--line:#d8d8d1;--clay:#aa4729;--serif:Georgia,"Times New Roman",serif}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:17px/1.6 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+button,summary,a{color:inherit;cursor:pointer;text-underline-offset:4px}
+a:hover,button:hover,summary:hover,[aria-current]{color:var(--clay)}
+button{border:none;background:transparent;font:inherit;padding:0}
+:focus-visible{outline:3px solid #bd582c;outline-offset:4px}
+.wrap{width:min(88%,1040px);margin:auto}
+header{background:var(--paper);position:sticky;top:0;z-index:3}
+.skip{position:fixed;top:-100px;z-index:4;background:white}
+.skip:focus{top:5px}
+.bar,nav,.links,.foot,.brand,.actions,.btn,.location{display:flex;align-items:center}
 .bar,.foot{justify-content:space-between}
-.bar{height:82px;border-bottom:1px solid var(--line)}
-.logo svg{display:block;width:56px}
-nav{gap:clamp(24px,3vw,48px);font-size:16px}
-nav a{text-decoration:none;padding:10px 0}
-nav a:last-child,.links a{color:var(--blue)}
-nav a:hover,.links a:hover{text-decoration:underline}
+.bar{width:min(91%,1370px);margin:auto;height:76px}
+.brand{gap:10px;font:600 22px var(--serif);letter-spacing:-1px}
+.brand svg{width:43px}
+nav{gap:34px;font-size:15px}
+nav a{padding:11px 0}
+.bar a,.actions a{text-decoration:none}
+nav a:hover,.foot a:hover{text-decoration:underline}
+nav a:last-child{padding:8px 18px;border:1px solid #c6c6be;border-radius:10px}
 h1,h2,h3,p{margin:0}
-h1,h2,h3{font:normal 1em/1.05 var(--serif);letter-spacing:-.045em}
-.hero{isolation:isolate;position:relative;padding:clamp(64px,7vw,108px) 0}
-.location{gap:7px;font-size:15px;color:var(--gray)}
-.location svg{width:17px;stroke:var(--blue);stroke-width:1.7;fill:none}
-h1{font-size:clamp(92px,9vw,134px);line-height:.9;margin:24px 0 32px -.04em}
-h1 i{color:var(--blue);font-weight:normal}
-.role{font-weight:600;font-size:clamp(20px,1.7vw,24px);line-height:1.35;letter-spacing:-.025em}
-.bio{color:var(--gray);max-width:min(47%,470px);margin:15px 0 28px;font-size:18px;text-wrap:pretty}
-.links,.foot{flex-wrap:wrap;gap:25px;font-size:16px}
-.links a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;min-height:46px}
-.links a.primary{background:var(--blue);color:white;padding:0 21px;border-radius:7px;font-weight:500;min-height:50px}
-.links a.primary:hover{background:#132f7a;text-decoration:none}
-
-section:not(.hero),footer{border-top:1px solid var(--line);padding:64px 0}
-h2{font-size:clamp(40px,4.5vw,60px);margin-bottom:40px}
-h3{font-size:clamp(26px,2.5vw,34px);line-height:1.16}
-.row{display:grid;grid-template-columns:27% 1fr;gap:4%;padding:32px 0;border-top:1px solid var(--line)}
-h2+.row{border:0;padding-top:0}
+h1,h2,h3{font:400 1em/1.07 var(--serif);letter-spacing:-.045em}
+.hero{text-align:center;padding-top:clamp(42px,6vw,104px)}
+.location{color:var(--soft);font-size:15px;justify-content:center;gap:7px}
+.location svg{width:16px;fill:none;stroke:var(--clay);stroke-width:1.8}
+h1{font-size:clamp(68px,8.7vw,142px);letter-spacing:-.065em;margin:15px 0 20px}
+h1 em{font-weight:400}
+.role{font-size:clamp(21px,2vw,30px);letter-spacing:-.035em;line-height:1.3}
+.role strong{font-weight:550}
+.bio{color:var(--soft);font-size:clamp(17px,1.35vw,21px);max-width:550px;margin:12px auto 0;line-height:1.5;text-wrap:balance}
+.actions{justify-content:center;gap:12px;margin:27px 0 0;position:relative;z-index:1}
+.btn{font-size:16px;font-weight:500;gap:12px;justify-content:center;padding:0 21px;min-height:50px;border-radius:11px;border:1px solid #c9c8bf;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);color:var(--ink);background:#eeede7}
+.primary,.primary:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.primary:hover{background:#3a3934}
+.film{height:clamp(320px,31vw,610px);position:relative;margin-top:-24px;background:linear-gradient(var(--paper),#efd1b6,#305557)}
+canvas{width:100%;height:100%;display:block}
+#motion{position:absolute;right:4%;bottom:24px;width:44px;height:44px;border:1px solid #ffffff8c;border-radius:50%;color:white;display:grid;place-items:center;background:#17211f47}
+#motion:hover{background:#132624}
+#motion svg{width:17px;fill:currentColor}
+#motion[hidden]{display:none}
+section.wrap,footer{padding:80px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(42px,5vw,68px);margin-bottom:44px}
+.row{display:grid;grid-template-columns:28% 1fr;gap:5%;padding:34px 0;border-top:1px solid var(--line)}
 .row:last-child{padding-bottom:0}
-.row p,.grid p,details,footer p{color:var(--gray);max-width:680px;margin-top:10px}
-.org{color:var(--blue);margin-top:5px;font-weight:600}
-time,.small{font-size:15px;color:var(--gray);padding-top:5px}
-summary{color:var(--blue);padding:10px 0;font-size:16px}
-.grid{display:grid;gap:4%;grid-template-columns:repeat(3,1fr);margin-bottom:42px}
-.grid h3{font-size:26px}
-footer h2{margin-bottom:12px}
-footer .links{margin:14px 0 54px}
-footer .links a{text-decoration:underline}
-.foot{color:var(--gray);font-size:15px}
-@media(max-width:1000px){
- .wrap{width:90%}
- .hero{padding:58px 0}
- .bio{font-size:17px;max-width:52%}
- .links{gap:18px}
- 
-}
-@media(max-width:760px){
- html{scroll-padding-top:64px}
- .bar{height:66px}
- nav{font-size:14px;gap:16px}
- .logo svg{width:43px}
- .hero{padding:40px 0}
- h1{font-size:clamp(68px,14vw,92px);margin:18px 0 24px}
- .location{font-size:14px}
- .role{font-size:clamp(17px,4.6vw,21px)}
- .bio{font-size:16px;max-width:490px;margin:12px 0 18px}
- 
- .links,.foot{gap:15px;font-size:14px}
- .links a.primary{min-height:46px;padding:0 15px}
- section:not(.hero),footer{padding:40px 0}
- h2{margin-bottom:28px}
- .row{display:block;padding:24px 0}
- time,.small{display:block;margin-bottom:10px;padding:0}
- .grid{display:grid;grid-template-columns:1fr;gap:22px;margin-bottom:26px}
- .row p,.grid p,details{font-size:16px}
-}
-@media(max-width:540px){
- nav a[href="#skills"]{display:none}
- 
- h1{font-size:clamp(60px,16.5vw,88px)}
-}
-@media(max-width:365px){nav{font-size:13px;gap:12px}.links{gap:12px;font-size:13px}.links a.primary{padding:0 12px}.role{font-size:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-#sky{position:absolute;width:56%;right:-5%;top:50%;transform:translateY(-50%);color:#1b4097;pointer-events:none}
-.hero{padding:clamp(58px,6vw,94px) 0}
-h1{font-size:clamp(85px,8.8vw,125px)}
-.bar{height:74px}
-#projects .row{align-items:center}
-.print{display:block;width:100%;max-width:260px;margin-bottom:12px}
-#projects .small{font-size:14px}
-#projects details summary{list-style:none;display:flex;align-items:center;gap:9px;width:fit-content}
+h3{font-size:clamp(28px,2.75vw,38px);line-height:1.16}
+.org{color:var(--clay);margin-top:5px;font-weight:500}
+time,.small{font-size:15px;padding-top:6px;color:var(--soft)}
+.row p,.grid p,details p,li,.lead{color:var(--soft);margin-top:11px;max-width:640px}
+summary{color:var(--clay);font-size:16px;list-style:none;padding:13px 0;display:flex;gap:10px;align-items:center;width:fit-content}
+summary:before{content:"+";font-size:22px;line-height:1}
+details[open] summary:before{content:"−"}
 summary::-webkit-details-marker{display:none}
-#projects summary:before{content:"+";font-size:22px}
-#projects details[open] summary:before{content:"−"}
-@media(prefers-reduced-motion:no-preference){
-.metro{animation:arrive 4.6s cubic-bezier(.29,.64,.29,1) both}
-@keyframes arrive{from{transform:translateX(-550px)}to{transform:translateX(0)}}
+details p{margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-bottom:44px}
+.grid h3{font-size:27px}
+#certificates{margin-top:18px}
+footer h2{margin-bottom:20px}
+.links,.foot{flex-wrap:wrap;gap:22px}
+.links{margin:18px 0 70px}
+.links a{font:clamp(20px,3vw,34px) var(--serif);letter-spacing:-.03em}
+#copy{font-size:15px;text-decoration:underline}
+.foot{font-size:15px;color:var(--soft)}
+@media(min-width:801px) and (max-height:760px){
+ .hero{padding-top:24px}h1{font-size:clamp(78px,7vw,104px);margin:9px 0 15px}
+ .bar{height:64px}.actions{margin-top:20px}.film{height:clamp(265px,41vh,340px)}
 }
-@media(max-width:1000px){#sky{width:51%;right:-4%}.bio{max-width:48%}.role{font-size:18px}}
-@media(max-width:760px){
-.bar{height:64px}
-.hero{padding:36px 0 18px}
-h1{font-size:clamp(61px,16.6vw,92px);margin:16px 0 23px}
-.bio{max-width:480px}
-.role{font-size:clamp(16px,4.6vw,21px)}
-#sky{position:static;width:100%;max-width:430px;display:block;margin:10px auto 0;transform:none}
-.print{width:100%;max-width:330px}
+@media(max-width:800px){
+ .bar{height:66px}.brand span{display:none}nav{gap:20px}
+ .row,.grid{display:block}.grid>div{margin-bottom:25px}
+ .small,time{display:block;margin-bottom:12px}
+ .hero{padding-top:54px}
+ section.wrap,footer{padding:50px 0}
+ h2{margin-bottom:28px}
+ .bio{width:90%}
 }
-</style></head>
+@media(max-width:560px){
+ .bar{width:91%}.brand svg{width:37px}nav{font-size:14px;gap:16px}
+ nav a[href="#skills"]{display:none}
+ nav a:last-child{padding:7px 12px}
+ .hero{padding-top:clamp(30px,6vh,58px)}
+ h1{font-size:clamp(62px,16.8vw,86px);line-height:.96;margin:22px 0 26px}
+ h1 em{display:block}
+ .role{font-size:clamp(17px,4.6vw,22px);padding:0 10px}
+ .bio{font-size:16px;max-width:355px}
+ .actions{gap:10px;margin-top:23px}
+ .btn{padding:0 16px;font-size:15px;min-height:48px;gap:9px}
+ .film{height:clamp(265px,36svh,365px);margin-top:-12px}
+ #motion{bottom:16px}
+ .row{padding:24px 0}
+ .foot,.links{gap:14px;font-size:14px}
+ .links{margin-bottom:44px}
+}
+@media(max-width:360px){nav{gap:10px;font-size:13px}.btn{padding:0 12px;font-size:14px}.role{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="bar wrap"><a class="logo" href="#top" aria-label="Rahul Bomnalli home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 48" fill="none"><path stroke="#1c43ac" stroke-width="6" d="M6 43V6h14a10 10 0 0 1 0 20H6m12 0 15 17M39 6h11a9 9 0 0 1 0 18H39m0 0h14a9 9 0 0 1 0 18H39V6Z"/><circle cx="39" cy="24" r="5.5" fill="#ffb122" stroke="#faf9f4" stroke-width="2"/></svg></a>
-<nav aria-label="Main"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-</div></header>
-<main class="wrap" id="main">
+<header><div class="bar"><a href="#top" class="brand" aria-label="Rahul Bomnalli home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 44" fill="none" stroke="#bb502e" stroke-linecap="round" stroke-width="4.6"><path d="M5 35 13 8h8c12 0 7 14-2 14h-7l9 14M33 8l-8 28h7c12 0 14-14 4-14h-6"/></svg><span>Rahul Bomnalli</span></a>
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></div></header>
+<main id="main">
 <section class="hero">
-
 <div class="location"><svg viewBox="0 0 24 24"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>Bengaluru, India</div>
-<h1>Rahul<br><i>Bomnalli</i></h1>
-<div class="role">Incoming SW QA Engineer 1 at Nokia</div>
-<p class="bio">I write Python tests for telecom software. I started with cloud services during my Nokia internship. Next, I’ll be testing the equipment that sends data through optical fiber.</p>
-<div class="links"><a class="primary" href="#projects">View projects ↓</a><a href="https://github.com/rahulbomnalli">GitHub ↗</a><a href="https://linkedin.com/in/rahulbomnalli">LinkedIn ↗</a></div>
-<svg id="sky" viewBox="0 0 640 480" role="img" aria-label="An illustrated Bengaluru skyline with Vidhana Soudha, a metro train and network paths at sunset">
-<defs>
-<pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.5"/></pattern>
-<pattern id="glass" width="9" height="12" patternUnits="userSpaceOnUse"><path d="M1 2h5v7H1Z" fill="currentColor"/></pattern>
-<pattern id="leaf" width="9" height="7" patternUnits="userSpaceOnUse"><path d="M0 5l4-3m2 5 2-2" stroke="#faf9f4" stroke-width="1"/></pattern>
-<g id="tree" stroke="currentColor" stroke-linejoin="round">
-<path d="M0 0l-2-42-26-26 28 21 18-32-14 37 31-19L4-35 5 0Z" fill="currentColor"/>
-<path id="canopy" d="M-18-40q-19 5-20-8-20-3-12-16-8-13 11-17 0-14 17-12 9-19 26-8 22-9 26 11 17-2 17 16 19 11 1 21 0 14-19 10-10 9-21-1-17 11-26 4Z" fill="currentColor"/>
-
-<path fill="url(#leaf)" stroke="none" d="M-48-65q3-16 18-14 4-17 21-15 14-9 32 5 23 6 18 22-8-12-15-3-9-16-21-6-12-12-22 2-18-4-31 9Z"/>
-</g>
-<g id="dome" fill="#faf9f4" stroke="currentColor" stroke-width="1.8">
-<path d="M0 0v18m-4 0h8L2 9h-4Z" fill="currentColor"/>
-<path d="M-39 60Q-39 29-6 20L0 14 6 20Q39 29 39 60Z"/>
-<path d="M0 20Q-25 29-25 60M0 20Q-9 29-9 60M0 20Q9 29 9 60M0 20Q25 29 25 60" fill="none"/>
-<path d="M1 20Q39 29 39 60H16Q17 36 1 20Z" fill="url(#shade)"/>
-<path d="M-43 60H43V65H-43ZM-38 65H38V91H-38Z"/>
-<path d="M-31 87V72h6v15m7 0V72h6v15m9 0V72h6v15m9 0V72h6v15m7 0V72h6v15" fill="currentColor"/>
-<path d="M-45 91H45V96H-45Z"/>
-</g>
-<g id="wing" stroke="currentColor" fill="#faf9f4" stroke-width="1.8">
-<path d="M0 0h170v108H0Z"/>
-<path d="M0 10h170v88H0Z" fill="url(#glass)"/>
-<path d="M0 42h170v9H0ZM0 72h170v7H0Z"/>
-<path d="M0 8h6v99h-6Z"/><path d="M32 8h6v99h-6Z"/><path d="M64 8h6v99h-6Z"/><path d="M96 8h6v99h-6Z"/><path d="M128 8h6v99h-6Z"/><path d="M164 8h6v99h-6Z"/>
-</g>
-<g id="column" stroke="currentColor" fill="#faf9f4">
-<path d="M0 0h14v6H0Zm2 6h10v67H2ZM0 73h14v6H0Z"/><path d="M9 8V72" stroke-width="3"/>
-</g>
-<clipPath id="span"><path d="M16 0H624V434H16Z"/></clipPath>
-</defs>
-<circle cx="415" cy="188" r="119" fill="#ffc248"/>
-<g stroke="currentColor" fill="none" stroke-width="1.35">
-<path d="M31 284Q256-149 581 264M75 323Q331-66 602 198" opacity=".55"/>
-<path d="M121 244Q230-28 540 304" stroke-dasharray="3 6"/>
-<g fill="currentColor"><circle cx="150" cy="120" r="4"/><circle cx="338" cy="69" r="3"/></g>
-<g fill="#faf9f4" stroke-width="2">
-<circle cx="281" cy="62.5" r="6"/><circle cx="468" cy="107" r="5"/><circle cx="178" cy="194" r="4"/>
-</g>
-<g stroke-width="2.4"><path d="M56 195q10-2 16 6 4-10 16-11m2-19q7-2 12 4 3-8 12-9M480 61q8 0 13 6 5-8 15-8m7 24q6 0 10 4 4-6 11-6"/></g>
-</g>
-<g fill="currentColor" opacity=".22">
-<path d="M52 352V266h32v-37h23v43h63v-54h40v39h51v-52h54v59h66v-73h30v33h39v-48h36v62h60v-19h29v135Z"/>
-<path d="M10 247h112v2H10Zm424-104h149v2H434Zm90 9h98v2h-98ZM92 212h86v2H92Z"/>
-</g>
-<g stroke="currentColor" fill="#faf9f4" stroke-width="2">
-<path d="M442 326V221l26-16 25 16v105Zm56 0V169h48v157Z"/>
-<path d="M504 169v-17h36v17m-18-17V99m-9 50v-21m17 20v-14" fill="none"/>
-<path d="M498 174h42v150h-42Zm-51 54h40v96h-40Z" fill="url(#glass)"/>
-<path d="M96 331V232l20-14 18 14v99M113 220v-33M558 322v-71h29v71"/>
-<path d="M101 235h26v90h-26Zm458 19h27v70h-27Z" fill="url(#shade)"/>
-</g>
-<use href="#tree" transform="translate(95 353) scale(.84)"/><use href="#tree" transform="translate(575 350) scale(.8)"/>
-<g transform="translate(12 0)">
-<use href="#wing" x="114" y="258"/><use href="#wing" x="304" y="258"/>
-<use href="#dome" transform="translate(146 192) scale(.69)"/><use href="#dome" transform="translate(442 192) scale(.69)"/>
-<use href="#dome" transform="translate(294 116) scale(1.13)"/>
-<use href="#dome" transform="translate(218 183) scale(.6)"/><use href="#dome" transform="translate(370 183) scale(.6)"/>
-<g stroke="currentColor" stroke-width="2" fill="#faf9f4">
-<path d="M209 242h35v-20h100v20h35v106H209Z"/>
-<path d="M208 240h172v14H208Zm-12 15h196v8H196Z"/>
-<path d="M204 264h180v79H204Z" fill="currentColor"/>
-<use href="#column" x="207" y="264"/><use href="#column" x="227" y="264"/><use href="#column" x="247" y="264"/><use href="#column" x="267" y="264"/><use href="#column" x="287" y="264"/><use href="#column" x="307" y="264"/><use href="#column" x="327" y="264"/><use href="#column" x="347" y="264"/><use href="#column" x="367" y="264"/>
-<path d="M190 343h208v6H190Zm-8 6h224v7H182Zm-10 7h244v6H172Z"/>
-<path d="M274 241v-11h40v11Z" fill="url(#shade)"/>
-</g></g>
-<g clip-path="url(#span)">
-<path d="M20 363H622v13H20Z" fill="currentColor"/>
-<path d="M25 369h590" stroke="#faf9f4" stroke-width="1.4"/>
-<g fill="currentColor"><path d="M64 374h52l-17 15v37h-18v-37Z"/><path d="M193 374h52l-17 15v37h-18v-37Z"/><path d="M324 374h52l-17 15v37h-18v-37Z"/><path d="M454 374h52l-17 15v37h-18v-37Z"/><path d="M564 374h52l-17 15v37h-18v-37Z"/></g>
-<g class="metro" stroke="currentColor" stroke-width="2" fill="#faf9f4">
-<path d="M254 360v-25q0-9 10-9h257q12 0 23 17l3 11-9 6Z"/>
-<path d="M255 352h289M255 357h286" stroke-width="3"/>
-<path d="M523 330l11 16h10l-12-16Z" fill="currentColor"/>
-<path d="M261 333h16v12h-16Z" fill="currentColor"/><path d="M283 333h16v12h-16Z" fill="#ffc248"/><path d="M305 333h16v12h-16Z" fill="currentColor"/><path d="M327 333h16v12h-16Z" fill="currentColor"/><path d="M349 333h16v12h-16Z" fill="currentColor"/><path d="M371 333h16v12h-16Z" fill="#ffc248"/><path d="M393 333h16v12h-16Z" fill="currentColor"/><path d="M415 333h16v12h-16Z" fill="currentColor"/><path d="M437 333h16v12h-16Z" fill="currentColor"/><path d="M459 333h16v12h-16Z" fill="#ffc248"/><path d="M481 333h16v12h-16Z" fill="currentColor"/><path d="M503 333h16v12h-16Z" fill="currentColor"/>
-<path d="M344 327v32m88-32v32" stroke-width="4"/>
-</g>
-<use href="#tree" transform="translate(61 440) scale(1.2)"/><use href="#tree" transform="translate(132 467) scale(1.04)"/><use href="#tree" transform="translate(18 432) scale(0.72)"/><use href="#tree" transform="translate(592 456) scale(1.32)"/><use href="#tree" transform="translate(518 453) scale(0.86)"/><use href="#tree" transform="translate(460 466) scale(0.82)"/><use href="#tree" transform="translate(181 461) scale(0.76)"/><use href="#tree" transform="translate(251 474) scale(0.77)"/><use href="#tree" transform="translate(384 453) scale(0.56)"/><use href="#tree" transform="translate(311 467) scale(0.56)"/>
-</g>
-<path d="M16 434H624M110 441h129m18 0h310m-402 7h165" stroke="currentColor" stroke-width="2"/>
-</svg>
+<h1>Rahul <em>Bomnalli</em></h1>
+<p class="role">Incoming SW QA Engineer 1 at <strong>Nokia</strong></p>
+<p class="bio">I write Python tools to test software. My next role takes me into optical networks, where data travels as light.</p>
+<div class="actions"><a class="btn primary" href="#projects">View projects <span aria-hidden="true">↓</span></a><a class="btn" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
+<div class="film"><canvas aria-hidden="true"></canvas><button id="motion" hidden aria-label="Pause animation"><svg viewBox="0 0 20 20"><path d="M4 2h4v16H4ZM12 2h4v16h-4Z"/></svg></button></div>
 </section>
-<section id="experience">
+<section class="wrap" id="projects">
+<h2>Selected projects</h2>
+<article class="row"><span class="small">Python · GitHub API · LLMs</span><div><h3>Code review assistant</h3><p>I built a tool that reads pull requests and flags potential bugs and security issues for a reviewer.</p><details><summary>How it works</summary><p>The assistant fetches the changed files through the GitHub API and passes the updates to a language model. Its suggestions give the reviewer specific changes to inspect before merging.</p></details></div></article>
+<article class="row"><span class="small">BioAmp · Python · DSP</span><div><h3>Biomedical signal monitoring</h3><p>I connected a BioAmp sensor to a Python pipeline to capture and display physiological signals in real time.</p><details><summary>How it works</summary><p>A raw sensor trace carries interference along with the signal. I applied digital filters before extracting features so I could inspect the cleaned waveform as it arrived.</p></details></div></article>
+<article class="row"><span class="small">Python · Scikit-learn</span><div><h3>Stock price analysis</h3><p>At Samsung Innovation Campus, I explored how five technology stocks moved over time.</p><details><summary>How it works</summary><p>I plotted historical prices to compare trends across companies, then used supervised learning to explore forecasting. The charts helped me interpret the patterns behind the model inputs.</p></details></div></article>
+</section>
+<section class="wrap" id="experience">
 <h2>Experience</h2>
 <article class="row"><time>Incoming · Bengaluru</time><div><h3>SW QA Engineer 1</h3><div class="org">Nokia · Network Infrastructure</div><p>I’ll be joining the optical networking team in Bengaluru, working on automated tests for optical transport and Ethernet services.</p></div></article>
 <article class="row"><time>Sep 2025 – Jul 2026</time><div><h3>Student Intern</h3><div class="org">Nokia Solutions and Networks</div><p>I wrote Python and Robot Framework tests for cloud-native telecom software. When a test failed in CI, I traced the failure through service logs and worked with developers to identify the cause.</p></div></article>
 <article class="row"><time>Jun – Dec 2023</time><div><h3>Coding and Programming Intern</h3><div class="org">Samsung Innovation Campus</div><p>I studied algorithms, Python and machine learning in a cohort of 35 students. For my project, I used historical stock prices to explore how well a model could forecast a trend.</p></div></article>
 
 </section>
-<section id="projects">
-<h2>Selected projects</h2>
-<article class="row"><span class="small"><svg class="print" viewBox="0 0 260 134" aria-hidden="true"><rect width="260" height="134" fill="#e9edf5"/><g stroke="#1c43ac" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="66" y="19" width="130" height="95" fill="#faf9f4"/><path d="M66 36h130m-121-9h2m6 0h2m6 0h2M106 55L90 68l16 13m30-26 16 13-16 13m-12-32-8 38"/><circle cx="182" cy="92" r="25" fill="#ffc248"/><path d="m171 92 8 8 15-17"/></g></svg>Python · GitHub API · LLMs</span><div><h3>Code review assistant</h3><p>I built a tool that reads pull requests and flags potential bugs and security issues for a reviewer.</p><details><summary>How it works</summary><p>The assistant fetches the changed files through the GitHub API and passes the updates to a language model. Its suggestions give the reviewer specific changes to inspect before merging.</p></details></div></article>
-<article class="row"><span class="small"><svg class="print" viewBox="0 0 260 134" aria-hidden="true"><rect width="260" height="134" fill="#e9edf5"/><g stroke="#1c43ac" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M0 70h52l9-11 9 11h24l8 19 13-68 18 92 10-43h14q13-35 29 0h74"/><circle cx="115" cy="21" r="6" fill="#ffc248"/><circle cx="133" cy="113" r="6" fill="#ffc248"/></g></svg>BioAmp · Python · DSP</span><div><h3>Biomedical signal monitoring</h3><p>I connected a BioAmp sensor to a Python pipeline to capture and display physiological signals in real time.</p><details><summary>How it works</summary><p>A raw sensor trace carries interference along with the signal. I applied digital filters before extracting features so I could inspect the cleaned waveform as it arrived.</p></details></div></article>
-<article class="row"><span class="small"><svg class="print" viewBox="0 0 260 134" aria-hidden="true"><rect width="260" height="134" fill="#e9edf5"/><g stroke="#1c43ac" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M44 108h175M52 89l32-36 38 19 26-32 32 9 31-29"/><rect x="52" y="93" width="11" height="15" fill="#1c43ac"/><rect x="76" y="76" width="11" height="32" fill="#1c43ac"/><rect x="100" y="90" width="11" height="18" fill="#1c43ac"/><rect x="124" y="84" width="11" height="24" fill="#1c43ac"/><rect x="148" y="66" width="11" height="42" fill="#1c43ac"/><rect x="172" y="75" width="11" height="33" fill="#1c43ac"/><rect x="196" y="58" width="11" height="50" fill="#ffc248"/></g></svg>Python · Scikit-learn</span><div><h3>Stock price analysis</h3><p>At Samsung Innovation Campus, I explored how five technology stocks moved over time.</p><details><summary>How it works</summary><p>I plotted historical prices to compare trends across companies, then used supervised learning to explore forecasting. The charts helped me interpret the patterns behind the model inputs.</p></details></div></article>
-</section>
-<section id="skills">
+<section class="wrap" id="skills">
 <h2>Skills &amp; education</h2>
 <div class="grid"><div><h3>Software testing</h3><p>Python, Robot Framework, REST API testing, integration tests and log analysis</p></div>
 <div><h3>Cloud &amp; delivery</h3><p>Linux, Docker, Kubernetes, OpenShift, Git, Jenkins and CI/CD</p></div>
@@ -256,4 +163,115 @@ copy.onclick=async()=>{
 };
 
 
+
+// Original landscape loop. Cache the textured layers and move them at separate speeds.
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const motion=document.querySelector('#motion'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+let w,h,ratio,sky,layers=[],time=0,paused=reduce.matches,visible=true,frame,last=0;
+function surface(width,height){
+ const layer=document.createElement('canvas');layer.width=width;layer.height=height;
+ return layer.getContext('2d');
+}
+function rand(x){
+ const v=Math.sin(x*127.1+27.6)*43758.5453;
+ return v-Math.floor(v);
+}
+function noise(x){
+ const i=Math.floor(x),f=x-i;
+ return rand(i)+(rand(i+1)-rand(i))*f*f*(3-2*f);
+}
+function texture(g,strength,fade){
+ const W=g.canvas.width,H=g.canvas.height;
+ const img=g.getImageData(0,0,W,H),p=img.data;
+ let n=8831;
+ for(let i=0;i<p.length;i+=4){
+  if(!p[i+3])continue;
+  n=n*16807%2147483647;
+  const v=(n/2147483647-.5)*strength*(fade?Math.min(1,i/p.length*3):1);
+  p[i]+=v;p[i+1]+=v;p[i+2]+=v;
+ }
+ g.putImageData(img,0,0);
+}
+function build(){
+ ratio=Math.min(devicePixelRatio,1.6,2048/canvas.clientWidth);
+ w=canvas.width=Math.round(canvas.clientWidth*ratio);
+ h=canvas.height=Math.round(canvas.clientHeight*ratio);
+ if(!w||!h)return;
+ const g=surface(w,h),grad=g.createLinearGradient(0,0,0,h);
+ grad.addColorStop(0,'#f8f7f2');grad.addColorStop(.08,'#f8f7f2');grad.addColorStop(.39,'#f0d3b7');grad.addColorStop(.64,'#faab73');grad.addColorStop(1,'#819695');
+ g.fillStyle=grad;g.fillRect(0,0,w,h);
+ const sx=w*.64,sy=h*.418,r=h*.094;
+ const glow=g.createRadialGradient(sx,sy,0,sx,sy,h*.67);
+ glow.addColorStop(0,'#fff7ce');glow.addColorStop(.32,'#ffb06eae');glow.addColorStop(1,'#ffd9b400');
+ g.fillStyle=glow;g.fillRect(0,0,w,h);
+ g.fillStyle='#fffce5';g.beginPath();g.arc(sx,sy,r,0,7);g.fill();
+ texture(g,14,true);sky=g.canvas;
+ layers=[];
+ const colors=[['#c49d85','#ffdbc1'],['#a58d80','#f8c29c'],['#788385','#edc1a1'],['#496871','#b0b5ab'],['#245360','#8daba7'],['#143c45','#4c7477'],['#0d2831','#133d45']];
+ colors.forEach(([color,haze],k)=>{
+  const margin=Math.ceil(w*.055),start=Math.floor(h*Math.max(0,.09+k*.065));
+  const layer=surface(w+2*margin,h-start);
+  layer.translate(margin,-start);
+  const fill=layer.createLinearGradient(0,h*(.31+k*.076),0,h*(.64+k*.076));
+  fill.addColorStop(0,color);fill.addColorStop(1,haze);
+  layer.fillStyle=fill;layer.beginPath();layer.moveTo(-margin,h);
+  for(let i=-margin;i<=w+margin;i++){
+   const x=i/w,side=k%2?1-x:x;
+   let y=.475+.073*k-.27*Math.pow(Math.abs(x-.55)*1.67,1.35)+.067*(side-.5);
+   y+=.052*Math.sin(9*x+k*2.4)+.026*Math.sin(19*x+k*4);
+   for(let j=0;j<8;j++)y+=(noise((x+2)*12*2**j+k*76)-.5)*.108*.59**j;
+   if(k>=4)y-=rand(i+800)*.018*(k-3);
+   layer.lineTo(i,h*y);
+  }
+  layer.lineTo(w+margin,h);layer.closePath();layer.fill();
+  const mist=layer.createRadialGradient(sx,sy,0,sx,sy,h*1.04);
+  mist.addColorStop(0,'rgba(255,192,123,'+(.73-k*.105)+')');mist.addColorStop(1,'rgba(255,191,125,0)');
+  layer.globalCompositeOperation='source-atop';layer.fillStyle=mist;layer.fillRect(-margin,start,w+margin*2,h);
+  texture(layer,19,false);layers.push({img:layer.canvas,margin,start});
+ });
+ render();
+}
+function render(){
+ ctx.drawImage(sky,0,0);
+ layers.forEach(({img,margin,start},i)=>{
+  ctx.drawImage(img,-margin+margin*(.06+i*.12)*Math.sin(time*.13+i*.19),start);
+  if(i===4)trails();
+ });
+}
+function trails(){
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ for(let j=0;j<7;j++){
+  const pos=(.24+j*.176+time*(.047+j*.002))%1.42-.18;
+  if(pos<=0)continue;
+  const grad=ctx.createLinearGradient((pos-.22)*w,0,pos*w,0);
+  grad.addColorStop(0,'rgba(246,109,40,.06)');grad.addColorStop(.97,'rgba(255,136,54,.78)');grad.addColorStop(1,'#fff6c0');
+  ctx.beginPath();
+  for(let i=0;i<=185;i++){
+   const x=i/185*pos;
+   const y=.565+.115*Math.sin(x*5.6-1.38)+.064*Math.sin(x*10.2+.55)+.013*j*Math.cos(x*6+j*.07);
+   ctx.lineTo(x*w,y*h);
+  }
+  ctx.strokeStyle=grad;ctx.lineWidth=ratio*(j===2?1.65:.78);ctx.stroke();
+  ctx.globalAlpha=.12;ctx.lineWidth=5*ratio;ctx.stroke();ctx.globalAlpha=1;
+ }
+ ctx.restore();
+}
+function loop(now){
+ if(now-last>=40){time+=Math.min(80,now-last)/1000;last=now;render()}
+ frame=requestAnimationFrame(loop);
+}
+function sync(){
+ cancelAnimationFrame(frame);
+ motion.setAttribute('aria-label',paused?'Play animation':'Pause animation');
+ motion.querySelector('path').setAttribute('d',paused?'M4 2L18 10 4 18Z':'M4 2h4v16H4ZM12 2h4v16h-4Z');
+ if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(loop);
+}
+build();motion.hidden=false;
+motion.onclick=()=>{paused=!paused;sync()};
+reduce.onchange=()=>{paused=reduce.matches;sync()};
+document.addEventListener('visibilitychange',sync);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas);
+let sizeKey=canvas.clientWidth+'-'+canvas.clientHeight;
+new ResizeObserver(()=>{const key=canvas.clientWidth+'-'+canvas.clientHeight;if(key!==sizeKey){sizeKey=key;build()}}).observe(canvas);
+sync();
 </script></body></html>
