@@ -3,198 +3,237 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rahul Bomnalli — Software QA &amp; Optical Networks</title>
+<title>Rahul Bomnalli — Incoming SW QA Engineer 1 · Optical Networks</title>
 <meta name="description" content="Rahul Bomnalli, a Bengaluru engineer working with Python automation, telecom software and optical networks. Explore projects, experience and contact details.">
-<meta name="theme-color" content="#060910">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23060910'/%3E%3Cpath d='M8 31V9H22Q35 9 29 21L19 22L30 32' stroke='%236ceafe' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f8f6ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath stroke='%23214ec5' fill='none' stroke-width='4' d='M0 8C20 8 20 32 40 32M0 32C20 32 20 8 40 8M0 20H40'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--blue:#78e5ff;--line:#232937;--soft:#aab5c8;--base:#060910}
-html{scroll-behavior:smooth;scroll-padding-top:74px}
-body{margin:0;background:var(--base);color:#f4f7ff;font:16px/1.6 Inter,"Segoe UI",Arial,sans-serif}
-.wrap{width:min(86%,1180px);margin:auto}
-a{color:inherit;text-decoration:none}
-button,summary{color:inherit;cursor:pointer;font:inherit}
-button{background:none;border:0;padding:0}
-a,button,summary{transition:color .2s,background .2s,border-color .2s}
+:root{--ink:#182335;--paper:#f8f6ef;--blue:#1748b8;--muted:#505b68;--rule:#c6c7bf;--serif:Georgia,"Times New Roman",serif}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.6 "Segoe UI",Arial,sans-serif}
+.wrap{width:min(88%,1220px);margin:auto}
+a,button,summary{color:inherit;cursor:pointer;text-underline-offset:5px}
+a:hover,summary:hover,button:hover,[aria-current]{color:var(--blue)}
+button{background:none;padding:0;border:0;font:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.skip{position:fixed;top:-80px;padding:10px;background:black;z-index:10}
-.skip:focus{top:10px}
-header{position:sticky;top:0;z-index:5;background:#060910f5;border-bottom:1px solid #ffffff12}
-.bar,nav,.actions,.social,.end,.logo,.btn,.meta,.foot{display:flex;align-items:center}
-.bar,.end,.foot{justify-content:space-between}
-.bar{height:76px}
-.logo{font:bold 29px Arial;letter-spacing:-2px}
-.logo span,h1 span{color:var(--blue)}
-nav{gap:36px;color:#b9c2d2;font-size:14px;font-weight:500}
+.skip{position:fixed;top:-90px;background:white;z-index:9;padding:10px}
+.skip:focus{top:8px}
+header{position:sticky;top:0;background:var(--paper);z-index:4}
+.bar,.brand,nav,.contacts,.eyebrow,.foot,.sectionhead{display:flex;align-items:center}
+.bar,.sectionhead,.foot{justify-content:space-between}
+.bar{border-bottom:1px solid var(--ink);height:76px}
+.bar a{text-decoration:none}
+.brand{gap:12px;font:bold 23px var(--serif);letter-spacing:-1px}
+.brand svg{width:45px;color:var(--blue)}
+nav{gap:clamp(18px,3vw,52px);font-size:15px}
 nav a{padding:12px 0}
-nav a:hover,nav [aria-current],.social a:hover,.foot a:hover,summary:hover{color:var(--blue)}
-.btn{width:fit-content;justify-content:center;gap:12px;padding:0 22px;height:50px;border:1px solid #394150;border-radius:30px;font-size:15px;font-weight:600;background:#0b101bbd}
-.btn:hover,.social a:hover,.motion:hover{background:#192435;border-color:#6c849f}
-.bar .btn{height:42px;padding:0 18px;font-size:14px}
-.btn svg{width:17px}
-.primary{background:var(--blue);border-color:transparent;color:#031221}
-.primary:hover{background:#b8f3ff}
 #menu{display:none}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 87% 47%,#0c1b39,transparent 54%)}
-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060910 0%,#060910ee 24%,transparent 62%);z-index:-1}
-.intro{padding-block:clamp(74px,8vw,125px) 62px}
-.meta,.label,time,.motion,.small{font:12px/1.5 "SFMono-Regular",Consolas,monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue)}
-.meta{gap:9px;color:#c2cddd}
-.meta svg{color:var(--blue);width:17px}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(88px,9.6vw,144px);line-height:.91;letter-spacing:-.072em;margin:28px 0 30px -.055em;font-weight:650}
-.role{font-size:clamp(21px,2vw,30px);line-height:1.3;letter-spacing:-.035em;font-weight:500}
-.role b{font-weight:400;color:var(--blue)}
-p{color:var(--soft)}
-.bio{max-width:470px;font-size:18px;margin:15px 0 30px;text-wrap:pretty}
-.actions,.social{gap:12px;flex-wrap:wrap}
-.end{margin-top:44px}
-.social a,.motion{display:grid;place-items:center;width:44px;height:44px;border:1px solid #323948;border-radius:50%;color:#cad3e3;background:#080d17b3}
-.motion[hidden]{display:none}.motion{width:40px;height:40px}
-.motion svg{width:16px}
-section:not(.hero),footer{border-top:1px solid var(--line);padding:86px 0}
-.label{display:flex;gap:12px;align-items:center}
-.label:before{content:"";width:26px;height:1px;background:currentColor}
-h2{font-size:clamp(38px,4.5vw,62px);line-height:1.1;letter-spacing:-.055em;margin:14px 0 42px}
-h3{font-size:23px;letter-spacing:-.035em;line-height:1.25}
-.row{display:grid;grid-template-columns:26% 1fr;gap:4%;padding:32px 0;border-top:1px solid var(--line)}
+.small,time,.eyebrow,figcaption,.label,.status,.channel{font:12px/1.5 "SFMono-Regular",Consolas,monospace;letter-spacing:.065em;text-transform:uppercase}
+.small,time,figcaption{color:var(--muted)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font:normal 1em/1 var(--serif);letter-spacing:-.045em}
+.hero{display:grid;grid-template-columns:49% 51%;align-items:center;padding:clamp(52px,5.6vw,88px) 0}
+.eyebrow,.label{color:var(--blue);gap:12px}
+.eyebrow:before{content:"";width:32px;border-top:2px solid}
+h1{font-size:clamp(88px,9.6vw,140px);line-height:.88;margin:30px 0 32px -.04em}
+h1 i{color:var(--blue);font-weight:400}
+.role{font-size:clamp(19px,1.6vw,24px);line-height:1.3;font-weight:600;letter-spacing:-.035em}
+.bio{max-width:455px;color:#374353;font-size:18px;margin:16px 0 28px;text-wrap:pretty}
+.contacts,.foot{flex-wrap:wrap;gap:24px;font-size:15px}
+.contacts a:first-child{color:var(--blue);font-weight:600}
+.drawing{width:106%;margin-left:-3%}
+.drawing svg{width:100%;display:block}
+figcaption{text-align:center;font-size:11px;letter-spacing:.1em}
+section:not(.hero),footer{border-top:1px solid var(--ink);padding:58px 0 72px}
+.sectionhead{align-items:baseline;gap:20px;margin-bottom:32px}
+h2{font-size:clamp(42px,4.6vw,68px)}
+h3{font-size:32px;line-height:1.12}
+.lead{font:clamp(22px,2vw,30px)/1.34 var(--serif);max-width:790px;letter-spacing:-.02em}
+.lab{margin:32px 0 18px;padding:28px 3%;border:1px solid #aab5c2;background:linear-gradient(#3c6fab0b 1px,transparent 1px),linear-gradient(90deg,#3c6fab0b 1px,transparent 1px),#eef2f3;background-size:20px 20px}
+.labtop,.diagram,.io{display:flex;align-items:center;justify-content:space-between}
+.labtop{margin-bottom:24px}
+.diagram svg{display:block;width:100%;height:168px;overflow:visible}
+.diagram .network{flex:1;min-width:0}
+.io{flex-direction:column;gap:12px}
+.channel,.rx{display:flex;align-items:center;gap:9px;width:130px;height:48px;justify-content:center;letter-spacing:0;font-size:14px}
+.channel{background:var(--paper);border:1px solid var(--c);box-shadow:0 2px var(--c)}
+.channel:before,.rx:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.channel[aria-pressed=false]{box-shadow:none;transform:translateY(2px);border-color:#9ba4ac;color:#535960}
+.channel[aria-pressed=false]:before,.rx.lost:before{background:transparent;border:1px solid}
+.rx{font:14px monospace;justify-content:start;width:94px;padding-left:14px}
+.lost{color:#92371e}
+.off{opacity:.12}
+.network path{transition:opacity .2s}
+.status{text-transform:none;letter-spacing:0;font-size:14px;display:block;margin-top:28px;min-height:42px}
+.row{border-top:1px solid var(--rule);display:grid;grid-template-columns:26% 1fr;gap:4%;padding:30px 0}
 .row:last-child{padding-bottom:0}
-time,.small{color:#98a8c2;letter-spacing:.6px}
-.org{font-size:18px;margin:6px 0 12px;color:var(--blue)}
-.row p{max-width:710px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
-.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0c111c}
-.art{height:auto;width:100%;background:radial-gradient(ellipse at 50% 100%,var(--glow),transparent 85%),#0c1321;color:var(--ink);border-bottom:1px solid var(--line)}
-.pad{padding:24px}
-.pad p{margin:14px 0;font-size:15px}
-summary{display:flex;align-items:center;justify-content:space-between;list-style:none;color:#d3dcec;padding:12px 0;min-height:46px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font:22px monospace;color:var(--blue)}
-details[open]>summary:after{content:"−"}
-details{border-top:1px solid var(--line);margin-top:22px}
-.card summary{font-size:14px;padding-bottom:0}
-#skills .grid{margin-bottom:54px}
-#skills h3{margin-bottom:12px}
-li{padding:6px 0;color:var(--soft)}
-footer{background:radial-gradient(ellipse at 80% 110%,#112547,transparent 60%)}
-footer h2{margin-bottom:18px}
-footer .actions{margin-top:26px}
-.foot{margin-top:68px;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
-@media(max-width:980px){
-.grid{grid-template-columns:1fr}
-.card{display:grid;grid-template-columns:36% 1fr}
-.art{height:100%;border:0}
-nav{gap:20px}
-.bio{max-width:390px}
-.hero:after{background:linear-gradient(90deg,#060910 10%,#060910ed 35%,transparent 78%)}
+.row p,.grid p,details p{max-width:680px;color:#3c4653;margin-top:10px}
+.org{font-weight:600;color:var(--blue);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-bottom:44px}
+.grid h3{font-size:27px}
+details{margin-top:16px;border-top:1px solid var(--rule)}
+summary{padding:14px 0;font-size:15px;color:var(--blue)}
+footer .contacts{margin-top:24px}
+.foot{margin-top:60px;color:var(--muted)}
+#copy{text-decoration:underline}
+@media(max-width:960px){
+ .bar .small{display:none}
+ .wrap{width:91%}
+ .bio{font-size:16px}
+ .grid{grid-template-columns:1fr;gap:24px}
+ .contacts{gap:16px}
+ .drawing{width:105%}
 }
 @media(max-width:760px){
-.wrap{width:89%}
-.bar{height:66px;gap:12px}
-.bar .btn{margin-left:auto;font-size:13px;height:39px}
-#menu{display:grid;place-items:center;width:42px;height:44px}
-nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:14px 5.5% 24px;background:#080d17;border-bottom:1px solid var(--line)}
-nav.open{display:grid;gap:0}
-nav a{font-size:17px}
-.hero:after{background:linear-gradient(#060910 3%,#060910ed 44%,transparent 75%)}
-canvas{top:auto;height:42%}
-.intro{padding:54px 0 26px}
-h1{font-size:clamp(64px,17.8vw,102px);margin:22px 0 24px}
-.role{font-size:clamp(17px,4.75vw,24px)}
-.bio{font-size:16px;margin:14px 0 24px}
-.actions{gap:10px}
-.btn{font-size:14px;gap:8px;padding:0 16px;height:48px}
-.end{margin-top:clamp(160px,44vw,220px)}
-.meta,.label{font-size:11px}
-section:not(.hero),footer{padding:58px 0}
-.row,.card{display:block}
-time{display:block;margin-bottom:14px}
-.art{height:auto;max-height:215px}
-h2{margin-bottom:30px}
-.grid{gap:26px}
-.pad{padding:21px}
-.foot{margin-top:42px}
+ html{scroll-padding-top:62px}
+ .bar{height:62px}
+ .brand{font-size:21px}
+ #menu{display:block;min-height:44px;font-size:16px}
+ nav{display:none;position:absolute;top:100%;background:var(--paper);width:100%;left:0;padding:6px 5% 22px;border-bottom:1px solid}
+ nav.open{display:grid;gap:0}
+ .wrap{width:89%}
+ .hero{grid-template-columns:1fr;padding:40px 0 32px}
+ h1{font-size:clamp(70px,19vw,102px);margin:22px 0 24px}
+ .role{font-size:clamp(18px,4.95vw,22px)}
+ .bio{margin:12px 0 18px}
+ .drawing{width:100%;margin:14px auto 0;max-width:450px}
+ .small,figcaption,.eyebrow,.label{font-size:10px;letter-spacing:.04em}
+ .row,.sectionhead{display:block}
+ .label,time{display:block;margin-bottom:12px}
+ section:not(.hero),footer{padding:36px 0 46px}
+ .sectionhead{margin-bottom:20px}
+ .lab{padding:18px 9px}
+ .channel,.rx{width:68px;font-size:12px;gap:5px}
+ .rx{width:48px;padding-left:5px}
+ .channel:before,.rx:before{width:7px;height:7px}
+ .status{min-height:65px;margin:20px 4px 0;font-size:13px}
+ .contacts,.foot{gap:14px;font-size:14px}
+ .contacts a{padding:8px 0}
+ .foot{margin-top:32px}
 }
-@media(max-width:370px){.btn{font-size:13px;padding:0 11px}.intro{padding-top:36px}.role{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
-</head>
+</style></head>
 <body id="top">
-<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
-</defs></svg>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap bar">
-<a class="logo" aria-label="Rahul Bomnalli home" href="#top">RB<span>.</span></a>
-<nav id="nav" aria-label="Main"><a href="#top" aria-current="location">Home</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav>
-<a class="btn" href="#contact">Get in touch <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-<button id="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+<header><div class="bar wrap">
+<a href="#top" class="brand"><svg viewBox="0 0 48 30" fill="none" stroke="currentColor" stroke-width="3"><path d="M0 3C24 3 24 27 48 27M0 27C24 27 24 3 48 3M0 15H48"/></svg>Rahul Bomnalli</a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu +</button>
+<nav id="nav" aria-label="Main"><a href="#fiber">Fiber lab</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact ↗</a></nav>
+<span class="small">Bengaluru · <span id="clock">IST</span></span>
 </div></header>
-<main id="main">
+<main class="wrap" id="main">
 <section class="hero">
-<canvas aria-hidden="true"></canvas>
-<div class="wrap intro">
-<div class="meta"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.6"/></svg>Bengaluru, India</div>
-<h1>Rahul<br>Bomnalli<span>.</span></h1>
-<div class="role">Software QA <b>&amp;</b> Optical Networks</div>
-<p class="bio">I build Python tools to test telecom software. My current focus is how data travels over optical fiber and how to catch failures along the way.</p>
-<div class="actions"><a class="btn primary" href="#projects">View projects <svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a class="btn" href="#experience">Experience <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
-<div class="end"><div class="social">
-<a href="https://github.com/rahulbomnalli" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" style="fill:currentColor;stroke:none"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.24.78-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.42.36.78 1.06.78 2.14v3.14c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg></a>
-<a href="https://linkedin.com/in/rahulbomnalli" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path stroke-width="2.4" d="M7 10v7M7 6.8v.2M11 10v7m0-4a3 3 0 0 1 6 0v4"/></svg></a>
-<a href="mailto:rahulbomnalli@gmail.com" aria-label="Email Rahul"><svg><use href="#mail"/></svg></a></div>
-<button class="motion" hidden aria-label="Pause animation"><svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14M16 5v14"/></svg></button></div>
-</div></section>
-<section id="experience"><div class="wrap">
-<div class="label">Background</div><h2>Experience</h2>
+<div><div class="eyebrow">Optical networks &amp; software QA</div>
+<h1>Rahul<br><i>Bomnalli</i></h1>
+<div class="role">Incoming SW QA Engineer 1 at Nokia</div>
+<p class="bio">I’m an electronics engineer in Bengaluru. During my Nokia internship, I wrote Python tests for telecom software. Next, I’ll be testing what happens when an optical link loses a signal and how the system recovers.</p>
+<div class="contacts"><a href="#fiber">Try the fiber lab ↓</a><a href="https://github.com/rahulbomnalli">GitHub ↗</a><a href="https://linkedin.com/in/rahulbomnalli">LinkedIn ↗</a></div></div>
+<figure class="drawing">
+<svg viewBox="0 0 600 482" role="img" aria-label="Technical drawing of a coiled yellow single-mode fiber patch cord with blue LC connectors">
+<defs>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#a1aab6"/></pattern>
+<pattern id="hatch" width="4" height="4" patternTransform="rotate(30)" patternUnits="userSpaceOnUse"><path d="M0 0V4" stroke="#132b53" stroke-width="1.4"/></pattern>
+<g id="plug" stroke="#142948" stroke-width="1.6" stroke-linejoin="round">
+<path d="M0-7H42V7H0Q-5 0 0-7Z" fill="#e0e6ee"/>
+<path d="M0-4H38" stroke="white" stroke-width="3"/>
+<ellipse rx="2" ry="7" fill="#fff"/>
+<path d="M19-13H57V13H19Z" fill="#e3eaf1"/>
+<path d="M19 4H55V13H19Z" fill="url(#hatch)"/>
+<path d="M30-19H108V20H30Z" fill="#3472e5"/>
+<path d="M30-19l6-6h72v7Z" fill="#96c6fa"/>
+<path d="M30 9H108V20H30Z" fill="#184baf"/>
+<path d="M39-7H58V5H39ZM70-11V8M77-11V8M84-11V8" fill="#103a86"/>
+<path d="M96-23H156L166-16V16L156 23H96Z" fill="#2261cf"/>
+<path d="M96 9H165L156 23H96Z" fill="url(#hatch)"/>
+<path d="M96-23l7-6h49l8 7Z" fill="#84b9ff"/>
+<path d="M46-25V-39H58L61-34H91L147-50L151-44L96-27H56V-25Z" fill="#659cf7"/>
+<path d="M112-29L151-48H174L167-42H155L134-29" fill="#b0d4ff"/>
+<path d="M164-17L253-9V9L164 17Z" fill="#4080ec"/>
+<path d="M164 5L253 3V9L164 17Z" fill="#154599"/>
+<path d="M174 -15v30" stroke-width="3"/><path d="M184 -14v28" stroke-width="3"/><path d="M194 -13v26" stroke-width="3"/><path d="M204 -12v24" stroke-width="3"/><path d="M214 -11v22" stroke-width="3"/><path d="M224 -10v20" stroke-width="3"/><path d="M234 -9v18" stroke-width="3"/><path d="M244 -8v16" stroke-width="3"/>
+<path d="M104-16H150M170-10L248-5M33-14H91" stroke="#b2d6ff" stroke-width="2"/>
+<path d="M110-8V5M117-8V5M124-8V5M131-8V5M138-8V5M145-8V5" stroke-width="3"/>
+</g>
+<path id="cord" d="M287 205C413 272 545 261 549 150C552 44 408 21 314 80C228 134 254 266 390 321C533 379 605 250 541 161C470 62 319 106 298 200C266 344 449 436 522 365C568 320 509 273 384 323"/>
+</defs>
+<path fill="url(#dots)" opacity=".52" d="M15 18H585V461H15Z"/>
+<g fill="none" stroke="#45546b"><path d="M9 18H21M15 12V24M579 18H591M585 12V24M9 461H21M15 455V467M579 461H591M585 455V467"/></g>
+<g fill="none" stroke-linecap="round">
+<use href="#cord" stroke="#182639" stroke-width="19"/>
+<use href="#cord" stroke="#d18c0b" stroke-width="16"/>
+<use href="#cord" stroke="#ffc721" stroke-width="13" y="-1"/>
+<use href="#cord" stroke="#fff49b" stroke-width="3" y="-5"/>
+</g>
+<use href="#plug" transform="translate(64 87) rotate(28)"/>
+<use href="#plug" transform="translate(150 418) rotate(-22)"/>
+<g stroke="#1748b8" fill="none" stroke-width="1.3">
+<path d="M66 99V230H33M471 390V439H529"/>
+<circle cx="66" cy="99" r="3" fill="#1748b8"/><circle cx="471" cy="390" r="3" fill="#1748b8"/>
+</g>
+<g fill="#1748b8" font-family="monospace" font-size="15"><text x="30" y="251">01 / Ferrule</text><text x="396" y="459">02 / Jacket</text></g>
+</svg><figcaption>Fig. 01 &nbsp; LC–LC single-mode patch cord</figcaption>
+</figure></section>
+<section id="fiber">
+<div class="sectionhead"><span class="label">01 / Fiber lab</span><h2>One fiber, three signals</h2></div>
+<p class="lead">If one channel goes dark, is the fiber broken? Switch off a transmitter, then cut the fiber and compare what arrives at the other end.</p>
+<div class="lab">
+<div class="labtop"><span class="small">Transmit · nm</span><button style="color:var(--blue);text-decoration:underline;min-height:44px;font-size:14px" id="cut">Cut fiber</button><span class="small">Receive</span></div>
+<div class="diagram">
+<div class="io"><button class="channel" aria-pressed="true" aria-label="Transmit 1550.12 nanometers" style="--c:#0a7290">1550.12</button><button class="channel" aria-pressed="true" aria-label="Transmit 1550.92 nanometers" style="--c:#234dcc">1550.92</button><button class="channel" aria-pressed="true" aria-label="Transmit 1551.72 nanometers" style="--c:#a23a63">1551.72</button></div>
+<div class="network" style="position:relative">
+<svg viewBox="0 0 600 168" preserveAspectRatio="none" fill="none" aria-hidden="true">
+<g stroke="#0a7290" stroke-width="3.5" vector-effect="non-scaling-stroke">
+<path class="tx0" d="M0 24H72C145 24 145 77 215 77H300"/>
+<path class="out0" d="M300 77H385C455 77 455 24 528 24H600"/>
+</g><g stroke="#234dcc" stroke-width="3.5" vector-effect="non-scaling-stroke">
+<path class="tx1" d="M0 84H72C145 84 145 84 215 84H300"/>
+<path class="out1" d="M300 84H385C455 84 455 84 528 84H600"/>
+</g><g stroke="#a23a63" stroke-width="3.5" vector-effect="non-scaling-stroke">
+<path class="tx2" d="M0 144H72C145 144 145 91 215 91H300"/>
+<path class="out2" d="M300 91H385C455 91 455 144 528 144H600"/>
+</g>
+<path stroke="#182335" stroke-width="2" d="M84 8L181 51V117L84 160ZM516 8L419 51V117L516 160Z"/>
+</svg>
+<span id="break" hidden style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#eef2f3;color:#ae3418;font-size:26px">×</span>
+</div>
+<div class="io"><span class="rx" style="--c:#0a7290">On</span><span class="rx" style="--c:#234dcc">On</span><span class="rx" style="--c:#a23a63">On</span></div>
+</div>
+<output class="status" aria-live="polite">3/3 received. All three wavelengths share the same fiber.</output>
+</div>
+<p>Dense wavelength division multiplexing (DWDM) combines several wavelengths onto one fiber and separates them at the far end. In this simplified model, a cut affects every channel. On a real link, I’d check the alarms and optical power before deciding where the fault is.</p>
+</section>
+<section id="experience">
+<div class="sectionhead"><span class="label">02 / Experience</span><h2>My path into telecom</h2></div>
+<article class="row"><time>Incoming · Bengaluru</time><div><h3>SW QA Engineer 1</h3><div class="org">Nokia · Network Infrastructure</div><p>I’m joining the optical networking team to test DWDM equipment. My focus will be on system validation and automating tests for optical transport and Ethernet services.</p></div></article>
 <article class="row"><time>Sep 2025 – Jul 2026</time><div><h3>Student Intern</h3><div class="org">Nokia Solutions and Networks</div><p>I wrote Python and Robot Framework tests for cloud-native telecom software. When a test failed in CI, I traced the failure through service logs and worked with developers to identify the cause.</p></div></article>
 <article class="row"><time>Jun – Dec 2023</time><div><h3>Coding and Programming Intern</h3><div class="org">Samsung Innovation Campus</div><p>I studied algorithms, Python and machine learning in a cohort of 35 students. For my project, I used historical stock prices to explore how well a model could forecast a trend.</p></div></article>
-</div></section>
-<section id="projects"><div class="wrap"><div class="label">Portfolio</div><h2>Selected projects</h2>
-<div class="grid">
-<article class="card">
-<svg class="art" aria-hidden="true" style="--ink:#76efff;--glow:#094269" viewBox="0 0 360 170">
-<defs><pattern id="grid0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".75" fill="currentColor" stroke="none"/></pattern></defs>
-<rect width="360" height="170" fill="url(#grid0)" opacity=".22" stroke="none"/>
-<g style="filter:drop-shadow(0 0 6px #76efff85)"><rect x="103" y="29" width="154" height="112" rx="10"/><path d="M103 53h154M117 41h1m8 0h1m8 0h1M157 78l-22 18 22 18m46-36 22 18-22 18m-16-43-14 50"/></g></svg>
-<div class="pad"><h3>Code review assistant</h3><p>I built a tool that reads pull requests and flags potential bugs and security issues for a reviewer.</p><span class="small">Python · GitHub API · LLMs</span>
-<details><summary>How it works</summary><p>The assistant fetches the changed files through the GitHub API and passes the updates to a language model. Its suggestions give the reviewer specific changes to inspect before merging.</p></details></div></article>
-<article class="card">
-<svg class="art" aria-hidden="true" style="--ink:#baa0ff;--glow:#301e60" viewBox="0 0 360 170">
-<defs><pattern id="grid1" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".75" fill="currentColor" stroke="none"/></pattern></defs>
-<rect width="360" height="170" fill="url(#grid1)" opacity=".22" stroke="none"/>
-<g style="filter:drop-shadow(0 0 6px #baa0ff85)"><path d="M25 90h56l9-11 10 11h28l11 17 15-69 16 96 12-44h20q14-33 28 0h44l10-11 9 11h42"/></g></svg>
-<div class="pad"><h3>Biomedical signals</h3><p>I connected a BioAmp sensor to a Python pipeline to capture and display physiological signals in real time.</p><span class="small">BioAmp · Python · DSP</span>
-<details><summary>How it works</summary><p>A raw sensor trace carries interference along with the signal. I applied digital filters before extracting features so I could inspect the cleaned waveform as it arrived.</p></details></div></article>
-<article class="card">
-<svg class="art" aria-hidden="true" style="--ink:#78f2ce;--glow:#0c453e" viewBox="0 0 360 170">
-<defs><pattern id="grid2" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".75" fill="currentColor" stroke="none"/></pattern></defs>
-<rect width="360" height="170" fill="url(#grid2)" opacity=".22" stroke="none"/>
-<g style="filter:drop-shadow(0 0 6px #78f2ce85)"><path d="M65 132h231M76 108l45-39 36 21 33-29 35 9 56-40"/><rect x="76" y="99" width="11" height="32" fill="currentColor" opacity=".45"/><rect x="108" y="78" width="11" height="53" fill="currentColor" opacity=".45"/><rect x="140" y="106" width="11" height="25" fill="currentColor" opacity=".45"/><rect x="172" y="90" width="11" height="41" fill="currentColor" opacity=".45"/><rect x="204" y="105" width="11" height="26" fill="currentColor" opacity=".45"/><rect x="236" y="79" width="11" height="52" fill="currentColor" opacity=".45"/><rect x="268" y="63" width="11" height="68" fill="currentColor" opacity=".45"/></g></svg>
-<div class="pad"><h3>MAANG stock trends</h3><p>At Samsung Innovation Campus, I explored how five technology stocks moved over time.</p><span class="small">Python · Scikit-learn</span>
-<details><summary>How it works</summary><p>I plotted historical prices to compare trends across companies, then used supervised learning to explore forecasting. The charts helped me interpret the patterns behind the model inputs.</p></details></div></article>
-</div></div></section>
-<section id="skills"><div class="wrap"><div class="label">Toolkit</div><h2>Technical skills</h2>
+
+</section>
+<section id="projects">
+<div class="sectionhead"><span class="label">03 / Projects</span><h2>Things I’ve built</h2></div>
+<article class="row"><span class="small">Python · GitHub API · LLMs</span><div><h3>Code review assistant</h3><p>I built a tool that reads pull requests and flags potential bugs and security issues for a reviewer.</p><details><summary>How it works</summary><p>The assistant fetches the changed files through the GitHub API and passes the updates to a language model. Its suggestions give the reviewer specific changes to inspect before merging.</p></details></div></article>
+<article class="row"><span class="small">BioAmp · Python · DSP</span><div><h3>Biomedical signals</h3><p>I connected a BioAmp sensor to a Python pipeline to capture and display physiological signals in real time.</p><details><summary>How it works</summary><p>A raw sensor trace carries interference along with the signal. I applied digital filters before extracting features so I could inspect the cleaned waveform as it arrived.</p></details></div></article>
+<article class="row"><span class="small">Python · Scikit-learn</span><div><h3>MAANG stock trends</h3><p>At Samsung Innovation Campus, I explored how five technology stocks moved over time.</p><details><summary>How it works</summary><p>I plotted historical prices to compare trends across companies, then used supervised learning to explore forecasting. The charts helped me interpret the patterns behind the model inputs.</p></details></div></article>
+</section>
+<section id="skills">
+<div class="sectionhead"><span class="label">04 / Skills &amp; education</span><h2>Engineering background</h2></div>
 <div class="grid"><div><h3>Software testing</h3><p>Python, Robot Framework, REST API testing, integration tests and log analysis</p></div>
 <div><h3>Cloud &amp; delivery</h3><p>Linux, Docker, Kubernetes, OpenShift, Git, Jenkins and CI/CD</p></div>
 <div><h3>Optical networking</h3><p>Currently studying wavelength multiplexing (DWDM), Optical Transport Networks (OTN) and Ethernet testing.</p></div></div>
 <div class="row"><time>Education · 2026</time><div><h3>B.E. in Electronics &amp; Communication Engineering</h3><p class="org">B.N.M. Institute of Technology, Bengaluru</p><p>Visvesvaraya Technological University · 7.68 CGPA</p></div></div>
 <details id="certificates"><summary>Courses &amp; certifications</summary>
 <ul><li>Red Hat — System Administration I (RH124)</li><li>Cisco Networking Academy — Network Addressing &amp; Basic Troubleshooting</li><li>AWS — Cloud Practitioner Essentials</li><li>Microsoft &amp; LinkedIn — Career Essentials in Cybersecurity</li><li>Typing.com — 68 WPM at 95% accuracy</li></ul></details>
-</div></section></main>
-<footer id="contact"><div class="wrap">
-<div class="label">Contact</div><h2>Get in touch</h2>
-<p>Have a question about a project or an idea for a telecom test? Email me.</p>
-<div class="actions"><a class="btn primary" href="mailto:rahulbomnalli@gmail.com">rahulbomnalli@gmail.com <svg><use href="#arrow"/></svg></a><button id="copy" class="btn" aria-live="polite">Copy email</button></div>
-<div class="foot"><span>© Rahul Bomnalli</span><a href="https://github.com/rahulbomnalli">GitHub ↗</a><a href="https://linkedin.com/in/rahulbomnalli">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div></div></footer>
+</section></main>
+<footer id="contact" class="wrap">
+<div class="sectionhead"><span class="label">05 / Contact</span><h2>Write to me</h2></div>
+<p class="lead">Working on an optical network or chasing a stubborn test failure? I’d love to hear what you’re seeing.</p>
+<div class="contacts"><a href="mailto:rahulbomnalli@gmail.com">rahulbomnalli@gmail.com ↗</a><button id="copy" aria-live="polite">Copy email</button></div>
+<div class="foot"><span>© Rahul Bomnalli</span><a href="https://github.com/rahulbomnalli">GitHub ↗</a><a href="https://linkedin.com/in/rahulbomnalli">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div></footer>
 <script>
 const menu=document.querySelector('#menu'),nav=document.querySelector('nav');
 function toggle(open){
- nav.classList.toggle('open',open);
+ menu.textContent=open?'Close −':'Menu +';nav.classList.toggle('open',open);
  menu.setAttribute('aria-expanded',open);
 }
 menu.onclick=()=>toggle(!nav.classList.contains('open'));
@@ -214,75 +253,28 @@ copy.onclick=async()=>{
  catch{const range=document.createRange();range.selectNodeContents(copy.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(range);copy.textContent='Email selected'}
  setTimeout(()=>copy.textContent='Copy email',2400)
 };
-</script>
-<script>
-// Draw the fiber bundles once, then move light pulses along the same curves.
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
-const motion=document.querySelector('.motion'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
-let paused=reduce.matches,visible=true,frame,last=0,clock=0,tracks=[],w,h,dpr;
-const still=document.createElement('canvas'),pen=still.getContext('2d');
-function draw(){
- w=canvas.clientWidth;h=canvas.clientHeight;dpr=Math.min(devicePixelRatio,2);
- still.width=canvas.width=w*dpr;still.height=canvas.height=h*dpr;
- pen.scale(dpr,dpr);ctx.scale(dpr,dpr);
- const phone=matchMedia('(max-width:760px)').matches;
- let seed=312;
- const rand=()=> (seed=seed*16807%2147483647)/2147483647;
- tracks=[];
- pen.globalCompositeOperation='lighter';
- for(let i=0;i<500;i++){
-  const band=i%4,phase=rand()*6.283,r=rand(),drift=rand()-.5;
-  const hue=[186,208,235,260][band]+rand()*15;
-  const points=[];
-  pen.beginPath();
-  for(let j=0;j<=240;j++){
-   const t=j/240;
-   const x=w*(phone?1.12*t-.06:.81*t+.23);
-   const arc=.92-.76*t+.115*Math.sin(t*6.28-1);
-   const bend=(.04+r*.17)*Math.sin(6.7*t+band*.55+phase*.19-1.8);
-   const spread=drift*(.05+.38*Math.pow(Math.sin(5*t-.55),2));
-   const y=h*((phone?.13:0)+ (phone?.8:1)*(arc+bend+spread+.014*Math.sin(11*t+phase)));
-   points.push([x,y]);pen.lineTo(x,y);
-  }
-  const bright=i%11===0;
-  pen.strokeStyle='hsla('+hue+',100%,62%,'+(bright?.58:.06+rand()*.2)+')';
-  pen.lineWidth=bright?1.15:.35+rand()*.55;pen.stroke();
-  pen.lineWidth=bright?7:3;pen.globalAlpha=.09;pen.stroke();pen.globalAlpha=1;
-  if(i%3===0)tracks.push({points,hue,speed:.024+rand()*.09,offset:rand()});
- }
- for(let i=0;i<450;i++){
-  pen.fillStyle='rgba(155,215,255,'+rand()*.6+')';
-  pen.beginPath();pen.arc(rand()*w,rand()*h,rand()*.95,0,7);pen.fill();
- }
- paint();
+
+const india=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'});
+function showTime(){document.querySelector('#clock').textContent=india.format(new Date())+' IST'}
+showTime();setInterval(showTime,15000);
+const channels=[...document.querySelectorAll('.channel')],receivers=document.querySelectorAll('.rx'),cut=document.querySelector('#cut');
+let broken=false;
+function refresh(){
+ let total=0;
+ channels.forEach((button,i)=>{
+  const sent=button.getAttribute('aria-pressed')==='true',received=sent&&!broken;
+  total+=Number(received);
+  document.querySelector('.tx'+i).classList.toggle('off',!sent);
+  document.querySelector('.out'+i).classList.toggle('off',!received);
+  receivers[i].classList.toggle('lost',!received);
+  receivers[i].textContent=received?'On':'Off';
+ });
+ cut.textContent=broken?'Repair fiber':'Cut fiber';
+ document.querySelector('#break').hidden=!broken;
+ const note=broken?'The link is broken. No light can reach the receiver.':total===0?'The fiber is intact, but every transmitter is off.':total===3?'All three wavelengths share the same fiber.':'The fiber is intact. Only the switched-off channels are missing.';
+ document.querySelector('output').textContent=total+'/3 received. '+note;
 }
-function paint(){
- ctx.clearRect(0,0,w,h);ctx.drawImage(still,0,0,w,h);
- for(const {points,hue,speed,offset} of tracks){
-  const pos=((clock*speed+offset)%1)*240,j=Math.floor(pos);
-  const [a,b]=points[j],[c,d]=points[j+1],x=a+(c-a)*(pos-j),y=b+(d-b)*(pos-j);
-  const size=1+offset*1.2;
-  const glow=ctx.createRadialGradient(x,y,0,x,y,size*6);
-  glow.addColorStop(0,'white');glow.addColorStop(.12,'hsl('+hue+',100%,79%)');glow.addColorStop(1,'transparent');
-  ctx.fillStyle=glow;ctx.fillRect(x-size*6,y-size*6,size*12,size*12);
- }
-}
-function tick(now){
- if(now-last>=32){clock+=Math.min(65,now-last)/1000;last=now;paint()}
- frame=requestAnimationFrame(tick)
-}
-function sync(){
- cancelAnimationFrame(frame);
- motion.setAttribute('aria-label',paused?'Play animation':'Pause animation');
- motion.querySelector('path').setAttribute('d',paused?'M6 4L19 12 6 20Z':'M8 5v14M16 5v14');
- if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick);
-}
-draw();motion.hidden=false;
-motion.onclick=()=>{paused=!paused;sync()};
-reduce.onchange=()=>{paused=reduce.matches;sync()};
-document.addEventListener('visibilitychange',sync);
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
-new ResizeObserver(()=>{if(canvas.clientWidth!==w||canvas.clientHeight!==h)draw()}).observe(canvas);
-sync();
+cut.onclick=()=>{broken=!broken;refresh()};
+channels.forEach(button=>button.onclick=()=>{button.setAttribute('aria-pressed',button.getAttribute('aria-pressed')!=='true');refresh()});
 </script>
 </body></html>
