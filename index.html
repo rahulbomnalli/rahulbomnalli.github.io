@@ -113,23 +113,145 @@ footer .contacts{margin-top:24px}
  .foot{margin-top:32px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+#network{min-width:0;scroll-margin-top:16px}
+#map{display:block;width:100%;max-height:485px}
+.station{cursor:pointer;outline:none}
+.station text{fill:var(--ink);font:600 21px "Segoe UI",Arial,sans-serif;text-anchor:middle;stroke:none}
+.station:hover text,.station:focus-visible text,.station.chosen text{fill:var(--blue);text-decoration:underline}
+.station:focus-visible,.station.chosen{filter:drop-shadow(0 2px 4px #1751ce55)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding:14px 0 10px;margin-top:12px}
+.controls button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;font-size:15px;padding:0 18px;font-weight:600;border:1px solid var(--ink);border-radius:4px}
+#send{background:var(--blue);color:white;border-color:var(--blue)}
+#send:hover{background:#143779}
+#sound[aria-pressed=true]{background:#fff1bd}
+.readout{font-size:15px;line-height:1.45;min-height:4.35em;color:#354764;text-wrap:pretty}
+.drawing{max-width:580px;width:100%;margin:auto}
+.hero{grid-template-columns:46% 52%;gap:2%}
+@media(max-width:1100px){.bar .small{display:none}}
+@media(max-width:900px){.hero{grid-template-columns:43% 55%}h1{font-size:8.9vw}.bio{max-width:95%}.contacts{gap:11px;font-size:14px}}
+@media(max-width:760px){
+.hero{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:28px}
+h1{font-size:clamp(62px,17.7vw,98px);margin:18px 0 20px}
+.bio{max-width:none;margin:10px 0 8px}
+#network{width:100%;max-width:520px;margin:auto}
+.controls button{font-size:14px;padding:0 12px;gap:7px}
+.readout{font-size:14px}
+.contacts a{min-height:44px;display:flex;align-items:center}
+.station text{font-size:23px}
+#menu{min-width:60px}
+}
+@media(max-width:355px){.controls button{font-size:13px;padding:0 9px}.brand{font-size:18px;gap:7px}.contacts{gap:10px;font-size:13px}}
 </style></head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar wrap">
 <a href="#top" class="brand"><svg viewBox="0 0 48 30" fill="none" stroke="currentColor" stroke-width="3"><path d="M0 3C24 3 24 27 48 27M0 27C24 27 24 3 48 3M0 15H48"/></svg>Rahul Bomnalli</a>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu +</button>
-<nav id="nav" aria-label="Main"><a href="#fiber">Fiber lab</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact ↗</a></nav>
+<nav id="nav" aria-label="Main"><a href="#network">Network</a><a href="#fiber">Fiber lab</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact ↗</a></nav>
 <span class="small">Bengaluru · <span id="clock">IST</span></span>
 </div></header>
 <main class="wrap" id="main">
 <section class="hero">
-<div><div class="eyebrow">Optical networks &amp; software QA</div>
+<div><div class="eyebrow">Telecom · Optical networks · QA</div>
 <h1>Rahul<br><i>Bomnalli</i></h1>
 <div class="role">Incoming SW QA Engineer 1 at Nokia</div>
 <p class="bio">I’m an electronics engineer in Bengaluru. During my Nokia internship, I wrote Python tests for telecom software. Next, I’ll be testing what happens when an optical link loses a signal and how the system recovers.</p>
 <div class="contacts"><a href="#fiber">Try the fiber lab ↓</a><a href="https://github.com/rahulbomnalli">GitHub ↗</a><a href="https://linkedin.com/in/rahulbomnalli">LinkedIn ↗</a></div></div>
-<figure class="drawing">
+<div id="network">
+<svg id="map" viewBox="0 0 560 390" role="group" aria-label="Interactive route from a phone via 5G radio, optical transport and mobile core to a server">
+<defs>
+<pattern id="paperdots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#aab4c0"/></pattern>
+<g id="shelf" stroke="#142948" stroke-width="2" stroke-linejoin="round">
+<path fill="#80a8ff" d="M0 0l18-13h95L95 0Z"/>
+<path fill="#1748b8" d="M95 0l18-13v24L95 24Z"/>
+<path fill="#e8edee" d="M0 0h95v24H0Z"/>
+<path fill="#143a83" d="M6 6h53v12H6Z"/>
+<path stroke="#80a8ff" d="M14 7v10m9-10v10m9-10v10m9-10v10m9-10v10"/>
+<circle cx="73" cy="12" r="3" fill="#20ce99"/><circle cx="84" cy="12" r="3" fill="#ffc41a"/>
+</g>
+<path id="air" d="M100 97Q157 21 250 64"/>
+<path id="uplink" d="M250 64V124H460"/>
+<path id="backbone" d="M460 124H508Q538 124 538 154V244Q538 295 487 295H310"/>
+<path id="cloud" d="M310 295H85"/>
+</defs>
+<rect x="5" y="6" width="550" height="377" fill="url(#paperdots)" opacity=".68"/>
+<g stroke="#223b60" fill="none" stroke-width="2">
+<path d="M5 12H17M11 6V18M543 12H555M549 6V18M5 377H17M11 371V383M543 377H555M549 371V383"/>
+<use href="#air" stroke="#1748b8" stroke-dasharray="7 6" stroke-width="3"/>
+<g id="cable">
+<use href="#uplink" stroke-width="13"/><use href="#uplink" stroke="#f4ae0c" stroke-width="9"/><use href="#uplink" stroke="#ffeb90" stroke-width="3" y="-2"/><use href="#backbone" stroke-width="13"/><use href="#backbone" stroke="#f4ae0c" stroke-width="9"/><use href="#backbone" stroke="#ffeb90" stroke-width="3" y="-2"/><use href="#cloud" stroke-width="13"/><use href="#cloud" stroke="#f4ae0c" stroke-width="9"/><use href="#cloud" stroke="#ffeb90" stroke-width="3" y="-2"/>
+</g>
+<g id="fault" visibility="hidden"><circle cx="538" cy="212" r="16" fill="#f8f6ef" stroke="#aa3820"/><path d="M530 204l16 16m0-16-16 16" stroke="#aa3820" stroke-width="4"/></g>
+</g>
+<g stroke="#142948" stroke-width="2.5" stroke-linejoin="round" fill="#f8f6ef">
+<g class="station" tabindex="0" role="button" aria-label="Phone" data-x="80" data-y="102">
+<rect x="46" y="43" width="69" height="121" rx="12" fill="#1748b8"/>
+<rect x="42" y="40" width="69" height="121" rx="12"/>
+<rect x="48" y="47" width="57" height="107" rx="8" fill="#bcd9ff"/>
+<path d="M66 52h21M68 149h17" stroke-linecap="round" stroke-width="4"/>
+<path d="M57 91h39v24H57Z" fill="#fff"/><path d="m57 91 19 15 20-15" fill="#ffc522"/>
+<path d="M80 70v-3m6 3v-7m6 7V59" stroke="#1748b8" stroke-width="4"/>
+<text x="77" y="193">Phone</text></g>
+<g class="station" tabindex="0" role="button" aria-label="5G radio" data-x="250" data-y="64">
+<path d="M250 31V79M215 163l30-103h10l30 103Z" fill="#c0d7ff"/>
+<path d="M221 143l48-35h-38l28-27h-18l28 27-48 35h58l-48-35M250 63v99M204 164h92" fill="none"/>
+<path d="M220 68h60M233 90h34" stroke-width="5"/>
+<rect x="215" y="44" width="13" height="45" rx="3" fill="#5184e7"/><rect x="272" y="44" width="13" height="45" rx="3" fill="#5184e7"/>
+<circle cx="250" cy="34" r="5" fill="#e85f2c"/>
+<path d="M201 49q-14 16 0 32M191 40q-23 25 0 50M299 49q14 16 0 32M309 40q23 25 0 50" fill="none" stroke="#1748b8" stroke-width="3"/>
+<text x="250" y="193">5G radio</text></g>
+<g class="station" tabindex="0" role="button" aria-label="Optical transport" data-x="460" data-y="124">
+<use href="#shelf" x="400" y="133"/><use href="#shelf" x="400" y="106"/><use href="#shelf" x="400" y="79"/>
+<path d="M410 92q-31 6-22 41t42 13M427 92q-30 5-19 27" fill="none" stroke="#182335" stroke-width="7"/>
+<path d="M410 92q-31 6-22 41t42 13M427 92q-30 5-19 27" fill="none" stroke="#ffc222" stroke-width="4"/>
+<text x="451" y="193">DWDM</text></g>
+<g class="station" tabindex="0" role="button" aria-label="Mobile core" data-x="310" data-y="295">
+<path d="M254 263v43c0 32 112 32 112 0v-43" fill="#2862ca"/>
+<path d="M255 279c0 32 110 32 110 0" fill="none" stroke="#a5ceff"/>
+<ellipse cx="310" cy="263" rx="56" ry="23" fill="#a5ceff"/>
+<path d="M274 263h22l-7-5m7 5-7 5m57-5h-22l7-5m-7 5 7 5m-21-7v-13l-6 5m6-5 6 5m-6 13v13l-6-5m6 5 6-5" fill="none"/>
+<text x="310" y="358">Mobile core</text></g>
+<g class="station" tabindex="0" role="button" aria-label="Server" data-x="85" data-y="295">
+<use href="#shelf" x="28" y="306"/><use href="#shelf" x="28" y="279"/><use href="#shelf" x="28" y="252"/><use href="#shelf" x="28" y="225"/>
+<text x="85" y="358">Server</text></g>
+</g>
+<g id="light" visibility="hidden" pointer-events="none">
+<circle r="21" fill="#ff921a" opacity=".26"/><circle r="11" fill="#ffbd12" stroke="#172b48" stroke-width="2"/><circle r="5" fill="white"/>
+</g>
+</svg>
+<div class="controls"><button id="send">Send packet →</button><button id="sound" aria-pressed="false"><svg width="22" height="20" viewBox="0 0 22 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8v4m4-8v12m5-14v16m5-13v10m4-7v4"/></svg><span>Sound off</span></button></div>
+<div class="readout" role="status" id="trace">Tap a device to explore it, or send a packet from the phone to the server.</div>
+</div></section>
+<section id="fiber">
+<div class="sectionhead"><span class="label">01 / Fiber lab</span><h2>One fiber, three signals</h2></div>
+<p class="lead">If one channel goes dark, is the fiber broken? Switch off a transmitter, then cut the fiber and compare what arrives at the other end.</p>
+<div class="lab">
+<div class="labtop"><span class="small">Transmit · nm</span><button style="color:var(--blue);text-decoration:underline;min-height:44px;font-size:14px" id="cut">Cut fiber</button><span class="small">Receive</span></div>
+<div class="diagram">
+<div class="io"><button class="channel" aria-pressed="true" aria-label="Transmit 1550.12 nanometers" style="--c:#0a7290">1550.12</button><button class="channel" aria-pressed="true" aria-label="Transmit 1550.92 nanometers" style="--c:#234dcc">1550.92</button><button class="channel" aria-pressed="true" aria-label="Transmit 1551.72 nanometers" style="--c:#a23a63">1551.72</button></div>
+<div class="network" style="position:relative">
+<svg viewBox="0 0 600 168" preserveAspectRatio="none" fill="none" aria-hidden="true">
+<g stroke="#0a7290" stroke-width="3.5" vector-effect="non-scaling-stroke">
+<path class="tx0" d="M0 24H72C145 24 145 77 215 77H300"/>
+<path class="out0" d="M300 77H385C455 77 455 24 528 24H600"/>
+</g><g stroke="#234dcc" stroke-width="3.5" vector-effect="non-scaling-stroke">
+<path class="tx1" d="M0 84H72C145 84 145 84 215 84H300"/>
+<path class="out1" d="M300 84H385C455 84 455 84 528 84H600"/>
+</g><g stroke="#a23a63" stroke-width="3.5" vector-effect="non-scaling-stroke">
+<path class="tx2" d="M0 144H72C145 144 145 91 215 91H300"/>
+<path class="out2" d="M300 91H385C455 91 455 144 528 144H600"/>
+</g>
+<path stroke="#182335" stroke-width="2" d="M84 8L181 51V117L84 160ZM516 8L419 51V117L516 160Z"/>
+</svg>
+<span id="break" hidden style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#eef2f3;color:#ae3418;font-size:26px">×</span>
+</div>
+<div class="io"><span class="rx" style="--c:#0a7290">On</span><span class="rx" style="--c:#234dcc">On</span><span class="rx" style="--c:#a23a63">On</span></div>
+</div>
+<output class="status" aria-live="polite">3/3 received. All three wavelengths share the same fiber.</output>
+</div>
+<p>Dense wavelength division multiplexing (DWDM) combines several wavelengths onto one fiber and separates them at the far end. In this simplified model, a cut affects every channel. On a real link, I’d check the alarms and optical power before deciding where the fault is.</p>
+<p style="margin-top:14px"><a href="#network">Test this link in the network ↑</a></p>
+<details><summary>Inside the link · Explore the fiber patch cord</summary><figure class="drawing">
 <svg viewBox="0 0 600 482" role="img" aria-label="Technical drawing of a coiled yellow single-mode fiber patch cord with blue LC connectors">
 <defs>
 <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#a1aab6"/></pattern>
@@ -172,36 +294,8 @@ footer .contacts{margin-top:24px}
 <circle cx="66" cy="99" r="3" fill="#1748b8"/><circle cx="471" cy="390" r="3" fill="#1748b8"/>
 </g>
 <g fill="#1748b8" font-family="monospace" font-size="15"><text x="30" y="251">01 / Ferrule</text><text x="396" y="459">02 / Jacket</text></g>
-</svg><figcaption>Fig. 01 &nbsp; LC–LC single-mode patch cord</figcaption>
-</figure></section>
-<section id="fiber">
-<div class="sectionhead"><span class="label">01 / Fiber lab</span><h2>One fiber, three signals</h2></div>
-<p class="lead">If one channel goes dark, is the fiber broken? Switch off a transmitter, then cut the fiber and compare what arrives at the other end.</p>
-<div class="lab">
-<div class="labtop"><span class="small">Transmit · nm</span><button style="color:var(--blue);text-decoration:underline;min-height:44px;font-size:14px" id="cut">Cut fiber</button><span class="small">Receive</span></div>
-<div class="diagram">
-<div class="io"><button class="channel" aria-pressed="true" aria-label="Transmit 1550.12 nanometers" style="--c:#0a7290">1550.12</button><button class="channel" aria-pressed="true" aria-label="Transmit 1550.92 nanometers" style="--c:#234dcc">1550.92</button><button class="channel" aria-pressed="true" aria-label="Transmit 1551.72 nanometers" style="--c:#a23a63">1551.72</button></div>
-<div class="network" style="position:relative">
-<svg viewBox="0 0 600 168" preserveAspectRatio="none" fill="none" aria-hidden="true">
-<g stroke="#0a7290" stroke-width="3.5" vector-effect="non-scaling-stroke">
-<path class="tx0" d="M0 24H72C145 24 145 77 215 77H300"/>
-<path class="out0" d="M300 77H385C455 77 455 24 528 24H600"/>
-</g><g stroke="#234dcc" stroke-width="3.5" vector-effect="non-scaling-stroke">
-<path class="tx1" d="M0 84H72C145 84 145 84 215 84H300"/>
-<path class="out1" d="M300 84H385C455 84 455 84 528 84H600"/>
-</g><g stroke="#a23a63" stroke-width="3.5" vector-effect="non-scaling-stroke">
-<path class="tx2" d="M0 144H72C145 144 145 91 215 91H300"/>
-<path class="out2" d="M300 91H385C455 91 455 144 528 144H600"/>
-</g>
-<path stroke="#182335" stroke-width="2" d="M84 8L181 51V117L84 160ZM516 8L419 51V117L516 160Z"/>
-</svg>
-<span id="break" hidden style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#eef2f3;color:#ae3418;font-size:26px">×</span>
-</div>
-<div class="io"><span class="rx" style="--c:#0a7290">On</span><span class="rx" style="--c:#234dcc">On</span><span class="rx" style="--c:#a23a63">On</span></div>
-</div>
-<output class="status" aria-live="polite">3/3 received. All three wavelengths share the same fiber.</output>
-</div>
-<p>Dense wavelength division multiplexing (DWDM) combines several wavelengths onto one fiber and separates them at the far end. In this simplified model, a cut affects every channel. On a real link, I’d check the alarms and optical power before deciding where the fault is.</p>
+</svg><figcaption>Fig. 02 &nbsp; LC–LC single-mode patch cord</figcaption>
+</figure></details>
 </section>
 <section id="experience">
 <div class="sectionhead"><span class="label">02 / Experience</span><h2>My path into telecom</h2></div>
@@ -272,9 +366,110 @@ function refresh(){
  cut.textContent=broken?'Repair fiber':'Cut fiber';
  document.querySelector('#break').hidden=!broken;
  const note=broken?'The link is broken. No light can reach the receiver.':total===0?'The fiber is intact, but every transmitter is off.':total===3?'All three wavelengths share the same fiber.':'The fiber is intact. Only the switched-off channels are missing.';
- document.querySelector('output').textContent=total+'/3 received. '+note;
+ document.querySelector('.lab output').textContent=total+'/3 received. '+note;
 }
-cut.onclick=()=>{broken=!broken;refresh()};
-channels.forEach(button=>button.onclick=()=>{button.setAttribute('aria-pressed',button.getAttribute('aria-pressed')!=='true');refresh()});
+cut.onclick=()=>{broken=!broken;refresh();linkChange()};
+channels.forEach(button=>button.onclick=()=>{button.setAttribute('aria-pressed',button.getAttribute('aria-pressed')!=='true');refresh();linkChange()});
+
+// Quiet, locally synthesized ambience and short hop tones.
+const el=id=>document.getElementById(id);
+const audioButton=el('sound'),send=el('send'),trace=el('trace'),pulse=el('light');
+let audio,master,audible=false;
+function level(){
+ if(!master)return;
+ const t=audio.currentTime;
+ master.gain.cancelScheduledValues(t);
+ master.gain.setTargetAtTime(audible&&!document.hidden?.23:0,t,.045);
+}
+function chime(hz,duration=.55,delay=0){
+ if(!audible||document.hidden||!audio)return;
+ const t=audio.currentTime+delay,osc=audio.createOscillator(),env=audio.createGain();
+ osc.frequency.value=hz;
+ env.gain.setValueAtTime(0,t);
+ env.gain.linearRampToValueAtTime(.17,t+.025);
+ env.gain.exponentialRampToValueAtTime(.0001,t+duration);
+ osc.connect(env).connect(master);osc.start(t);osc.stop(t+duration+.02);
+}
+audioButton.onclick=async()=>{
+ try{
+  if(!audio){
+   audio=new AudioContext();
+   master=audio.createGain();master.gain.value=0;master.connect(audio.destination);
+   [146.83,220,293.66,369.99,440.45].forEach((hz,i)=>{
+    const tone=audio.createOscillator(),volume=audio.createGain(),lfo=audio.createOscillator(),depth=audio.createGain();
+    tone.frequency.value=hz;volume.gain.value=.032;
+    lfo.frequency.value=.049+i*.019;depth.gain.value=.026;
+    lfo.connect(depth).connect(volume.gain);tone.connect(volume).connect(master);lfo.start();tone.start();
+   });
+  }
+  await audio.resume();audible=!audible;level();
+  audioButton.setAttribute('aria-pressed',audible);
+  audioButton.querySelector('span').textContent=audible?'Sound on':'Sound off';
+  chime(440);chime(659.25,.7,.15);
+ }catch{audioButton.querySelector('span').textContent='No audio';audioButton.disabled=true}
+};
+document.addEventListener('visibilitychange',level);
+const stops=[...document.querySelectorAll('.station')];
+const info=[
+ 'Phone · The device sends a packet to the base station over a 5G radio link.',
+ '5G radio · The base station forwards the packet into the transport network.',
+ 'DWDM · Optical equipment carries traffic on different wavelengths over a shared fiber.',
+ 'Mobile core · The user plane function forwards the packet toward the destination network.',
+ 'Server · The application receives the request and can send a response back.'
+];
+const notes=[293.66,369.99,440,554.37,659.25];
+const paths=['air','uplink','backbone','cloud'].map(el);
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+let running=false,frameID,stage=0;
+function stopRun(){
+ cancelAnimationFrame(frameID);running=false;send.textContent='Send packet →';
+ pulse.setAttribute('visibility','hidden');
+ stops.forEach(node=>node.classList.remove('chosen'));
+}
+function explain(i){
+ stops.forEach((node,j)=>node.classList.toggle('chosen',i===j));
+ trace.textContent=info[i];chime(notes[i]);
+}
+stops.forEach((node,i)=>{
+ node.onclick=()=>{stopRun();explain(i)};
+ node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();node.onclick()}};
+});
+function fault(){
+ stopRun();trace.textContent=broken?'Delivery failed. The fiber is cut. Repair it in the fiber lab below.':'Delivery failed. All transmitters are off. Enable a wavelength in the fiber lab.';
+ chime(220);chime(146.83,.8,.19);
+}
+function selectedChannel(){return channels.find(b=>b.getAttribute('aria-pressed')==='true')}
+function hop(i){
+ stage=i;explain(i);
+ if(i===4){
+  running=false;send.textContent='Send again →';pulse.setAttribute('visibility','hidden');
+  trace.textContent='Delivered · The server received your packet. This is a simplified route, shown in slow motion.';
+  chime(880,.85,.17);return;
+ }
+ const line=paths[i],length=line.getTotalLength(),start=performance.now();
+ if(i===2&&selectedChannel()&&!broken)trace.textContent='DWDM · Light carries the data at '+selectedChannel().textContent+' nm across the fiber.';
+ function move(now){
+  const progress=Math.min(1,Math.max(0,(now-start)/1550));
+  if(i===2&&(!selectedChannel()||(broken&&progress>=.39))){fault();return}
+  if(progress>=1){hop(i+1);return}
+  pulse.setAttribute('visibility',reduced.matches?'hidden':'visible');
+  const pt=line.getPointAtLength(progress*length);
+  pulse.setAttribute('transform','translate('+pt.x+' '+pt.y+')');
+  frameID=requestAnimationFrame(move);
+ }
+ move(start);
+}
+send.onclick=()=>{
+ if(running){stopRun();trace.textContent='Transmission stopped. Send a new packet when ready.';return}
+ running=true;send.textContent='Stop packet';hop(0);
+};
+function linkChange(){
+ el('fault').setAttribute('visibility',broken?'visible':'hidden');
+ const down=broken||!selectedChannel();
+ el('backbone').style.opacity=down?'.32':'1';
+ if(running&&stage===2&&down){fault();return}
+ if(!running)trace.textContent=broken?'Fiber cut · Send a packet to see where it stops.':down?'All transmitters are off. Enable a channel in the fiber lab.':'Link ready · Send a packet over '+selectedChannel().textContent+' nm.';
+ chime(down?174.61:493.88);
+}
 </script>
 </body></html>
