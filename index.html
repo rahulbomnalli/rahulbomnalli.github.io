@@ -21,10 +21,10 @@
   --paper:#F3F1EB;
   --ink:#171917;
   --ink-soft:#4C504B;
-  --muted:#7A7E77;
+  --muted:#5F645E;
   --hair:rgba(23,25,23,.14);
   --hair-2:rgba(23,25,23,.28);
-  --signal:#E8452A;
+  --signal:#C7331E;
   --sans:'Archivo',system-ui,-apple-system,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
   --serif:'Instrument Serif',Georgia,serif;
@@ -40,11 +40,12 @@ p,h1,h2,h3,h4,ul,li,dl,dt,dd{margin:0;padding:0}
 ul{list-style:none}
 svg,img{display:block}
 :focus-visible{outline:2px solid var(--signal);outline-offset:3px}
-::selection{background:rgba(232,69,42,.22)}
+::selection{background:rgba(199,51,30,.22)}
 .skip{position:absolute;left:-9999px}
 .skip:focus{position:fixed;left:12px;top:12px;z-index:999;background:var(--ink);color:var(--paper);padding:10px 14px;font-family:var(--mono);font-size:12px}
 .wrap{width:min(100% - 64px,1240px);margin:0 auto;position:relative;z-index:2}
 .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
 
 /* ── continuous video-like corner gradient, quiet opacity ── */
 .grad-base{
@@ -56,10 +57,10 @@ svg,img{display:block}
 .grad-corners{position:fixed;inset:-30%;z-index:0;pointer-events:none;opacity:.62}
 .grad-corners span{position:absolute;width:56%;height:56%;will-change:transform;animation-duration:14s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
 /* four corner sources: top-left, top-right, bottom-left, bottom-right */
-.grad-corners .c1{top:-6%;left:-6%;background:radial-gradient(circle at 30% 30%,rgba(232,69,42,.11),transparent 64%);animation-name:c1}
+.grad-corners .c1{top:-6%;left:-6%;background:radial-gradient(circle at 30% 30%,rgba(199,51,30,.11),transparent 64%);animation-name:c1}
 .grad-corners .c2{top:-6%;right:-6%;background:radial-gradient(circle at 70% 30%,rgba(235,174,86,.12),transparent 64%);animation-name:c2;animation-delay:-4s}
 .grad-corners .c3{bottom:-6%;left:-6%;background:radial-gradient(circle at 30% 70%,rgba(104,148,132,.12),transparent 64%);animation-name:c3;animation-delay:-8s}
-.grad-corners .c4{bottom:-6%;right:-6%;background:radial-gradient(circle at 70% 70%,rgba(232,69,42,.08),transparent 64%);animation-name:c4;animation-delay:-11s}
+.grad-corners .c4{bottom:-6%;right:-6%;background:radial-gradient(circle at 70% 70%,rgba(199,51,30,.08),transparent 64%);animation-name:c4;animation-delay:-11s}
 @keyframes c1{from{transform:translate3d(-4%,-4%,0) scale(.94)}to{transform:translate3d(24%,18%,0) scale(1.24)}}
 @keyframes c2{from{transform:translate3d(4%,-4%,0) scale(1.2)}to{transform:translate3d(-26%,22%,0) scale(.96)}}
 @keyframes c3{from{transform:translate3d(-4%,4%,0) scale(1.18)}to{transform:translate3d(22%,-24%,0) scale(.94)}}
@@ -152,7 +153,7 @@ svg,img{display:block}
 .node-label{font-family:var(--mono);font-size:9px;letter-spacing:.04em;fill:var(--ink-soft);text-transform:uppercase;pointer-events:none}
 .node.is-active .node-label{fill:var(--signal);font-weight:500}
 .packet{fill:var(--signal);pointer-events:none}
-.packet.pale{fill:rgba(232,69,42,.45)}
+.packet.pale{fill:rgba(199,51,30,.45)}
 .topo-foot{border-top:1px solid var(--hair);padding:18px}
 .topo-detail{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start;min-height:96px}
 .det-k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--signal);margin-bottom:6px}
@@ -160,7 +161,7 @@ svg,img{display:block}
 .det-fact{font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6}
 .det-insight{font-size:15px;line-height:1.7;color:var(--ink-soft)}
 .det-ai{margin-top:8px}
-.ai-node-btn{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--signal);border-bottom:1px solid rgba(232,69,42,.35);padding:4px 0;min-height:32px}
+.ai-node-btn{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--signal);border-bottom:1px solid rgba(199,51,30,.35);padding:4px 0;min-height:44px;display:inline-flex;align-items:center}
 .ai-node-btn:hover{border-color:var(--signal)}
 .topo-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;margin-top:14px;border-top:1px solid var(--hair)}
 .trace-btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;transition:background .18s,color .18s,border-color .18s;white-space:nowrap}
@@ -182,26 +183,26 @@ svg,img{display:block}
 .ai-status{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--hair);flex-wrap:wrap}
 .ai-status b{color:var(--signal);font-weight:500}
 .ai-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.ai-chip{font-family:var(--mono);font-size:10px;letter-spacing:.02em;padding:9px 11px;border:1px solid var(--hair-2);border-radius:999px;color:var(--ink-soft);min-height:36px;transition:border-color .18s,color .18s,background .18s;text-align:left}
-.ai-chip:hover{border-color:var(--signal);color:var(--signal);background:rgba(232,69,42,.04)}
+.ai-chip{font-family:var(--mono);font-size:10px;letter-spacing:.02em;padding:9px 13px;border:1px solid var(--hair-2);border-radius:999px;color:var(--ink-soft);min-height:44px;transition:border-color .18s,color .18s,background .18s;text-align:left}
+.ai-chip:hover{border-color:var(--signal);color:var(--signal);background:rgba(199,51,30,.04)}
 .ai-form{display:flex;gap:8px}
 .ai-input{flex:1;min-width:0;min-height:46px;padding:0 14px;border:1px solid var(--hair-2);border-radius:10px;background:rgba(255,255,255,.65);font-size:14px;outline:none}
 .ai-input:focus{border-color:var(--signal)}
 .ai-send{min-height:46px;padding:0 18px;border-radius:10px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .ai-send:hover{background:var(--signal)}
 .ai-send:disabled{opacity:.6}
-.ai-answer{margin-top:16px;padding:14px 16px;border-left:2px solid var(--signal);background:rgba(232,69,42,.045);font-size:14px;line-height:1.75;color:var(--ink);min-height:58px}
+.ai-answer{margin-top:16px;padding:14px 16px;border-left:2px solid var(--signal);background:rgba(199,51,30,.045);font-size:14px;line-height:1.75;color:var(--ink);min-height:58px}
 .ai-answer.is-muted{color:var(--muted);font-family:var(--mono);font-size:11px}
 
 /* ── route spine ── */
 .route{position:relative;z-index:2}
 .spine-track{position:absolute;top:0;bottom:0;left:calc(50% - .5px);width:1px;background:var(--hair);pointer-events:none}
-.spine-fill{position:absolute;top:0;left:0;width:1px;height:0;background:var(--signal);box-shadow:0 0 8px rgba(232,69,42,.4);transition:height .08s linear}
-.spine-fill::after{content:"";position:absolute;bottom:-3px;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 5px rgba(232,69,42,.11)}
+.spine-fill{position:absolute;top:0;left:0;width:1px;height:0;background:var(--signal);box-shadow:0 0 8px rgba(199,51,30,.4);transition:height .08s linear}
+.spine-fill::after{content:"";position:absolute;bottom:-3px;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 5px rgba(199,51,30,.11)}
 .hop{position:relative;padding:80px 0;border-bottom:1px solid var(--hair);content-visibility:auto;contain-intrinsic-size:auto 560px}
 .hop:last-child{border-bottom:none}
 .hop-node{position:absolute;top:80px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:var(--paper);border:1px solid var(--hair-2);z-index:3;transition:border-color .3s,background .3s,box-shadow .3s}
-.hop.passed .hop-node{border-color:var(--signal);background:var(--signal);box-shadow:0 0 0 6px rgba(232,69,42,.1)}
+.hop.passed .hop-node{border-color:var(--signal);background:var(--signal);box-shadow:0 0 0 6px rgba(199,51,30,.1)}
 .hop-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:start}
 .hop-idx{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;transition:color .3s}
 .hop.passed .hop-idx{color:var(--signal)}
@@ -263,7 +264,7 @@ svg,img{display:block}
 .mail-direct{font-size:clamp(20px,2.4vw,30px);font-weight:700;letter-spacing:-.04em;border-bottom:2px solid var(--signal);padding-bottom:5px;display:inline-block;word-break:break-word}
 .mail-direct:hover{color:var(--signal)}
 .mail-links{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;margin-top:20px}
-.mail-links a{border-bottom:1px solid var(--hair-2);padding:6px 0 3px}
+.mail-links a{border-bottom:1px solid var(--hair-2);padding:10px 0;display:inline-block}
 .mail-links a:hover{color:var(--signal);border-color:var(--signal)}
 .form{border:1px solid var(--hair);border-radius:12px;background:rgba(255,255,255,.5);padding:20px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -283,11 +284,16 @@ svg,img{display:block}
 
 .footer{position:relative;z-index:2;padding:24px 0 calc(34px + env(safe-area-inset-bottom));border-top:1px solid var(--hair)}
 .footer-in{width:min(100% - 64px,1240px);margin:0 auto;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.footer-in a{display:inline-block;padding:6px 0}
 .footer-in a:hover{color:var(--signal)}
 .rise{opacity:0;transform:translate3d(0,14px,0);transition:opacity .55s ease,transform .55s ease}
 .rise.in{opacity:1;transform:translate3d(0,0,0)}
 
 /* ── responsive / mobile-first polish ── */
+@media (max-width:900px) and (pointer:coarse){
+  .mark-sub,.top-right nav,.top-clock{display:none}
+  .menu-btn{display:block;min-width:44px;text-align:right;padding:10px 4px 10px 10px}
+}
 @media (max-width:1080px){
   .ai-grid,.topo-detail,.contact-grid{grid-template-columns:1fr;gap:24px}
   .hop-grid{grid-template-columns:1fr;gap:24px}
@@ -300,7 +306,7 @@ svg,img{display:block}
   :root{--top-h:56px}
   .wrap,.top-in,.footer-in{width:min(100% - 34px,1240px)}
   .mark-sub,.top-right nav,.top-clock{display:none}
-  .menu-btn{display:block}
+  .menu-btn{display:block;min-width:44px;text-align:right;padding:10px 4px 10px 10px}
   .route-progress{top:var(--top-h)}
   .hero{padding:calc(var(--top-h) + 22px) 0 30px;min-height:auto}
   .hero-meta{font-size:10px;letter-spacing:.04em}
@@ -376,7 +382,7 @@ svg,img{display:block}
 
 <header class="top">
   <div class="top-in">
-    <a class="mark" href="#top" aria-label="Rahul Bomnalli home">
+    <a class="mark" href="#top" aria-label="Rahul Bomnalli — SW QA Eng, home">
       <img class="mark-avatar" src="avatar.jpg" alt="Rahul Bomnalli" width="30" height="30">
       <span class="mark-name">Rahul Bomnalli</span>
       <span class="mark-sub">SW QA Eng</span>
@@ -541,7 +547,7 @@ svg,img{display:block}
             </div>
             <div>
               <p class="det-insight" id="det-insight">Cloud-native telecom network functions are the real system his automation validates at Nokia.</p>
-              <button class="ai-node-btn" id="ai-node-btn" type="button">✦ Explain this node</button>
+              <button class="ai-node-btn" id="ai-node-btn" type="button">Ask about this node →</button>
             </div>
           </div>
           <div class="topo-controls">
@@ -870,7 +876,8 @@ svg,img{display:block}
 
   allNodes.forEach(function(n){
     var d = NODES[n.getAttribute('data-node')];
-    if(d) n.setAttribute('aria-label', d.v);
+    var vis = n.querySelector('.node-label');
+    if(d) n.setAttribute('aria-label', (vis ? vis.textContent.trim() + ' — ' : '') + d.v);
     n.setAttribute('tabindex','0'); n.setAttribute('role','button');
   });
   function selectNode(key, stepIndex){
@@ -916,10 +923,10 @@ svg,img{display:block}
   });
   $('ai-node-btn').addEventListener('click', async function(){
     var d = NODES[activeKey]; if(!d) return;
-    var btn = this; btn.textContent = '✦ Thinking…';
+    var btn = this; btn.textContent = 'Checking…';
     var live = await backendAnswer('Explain the node "'+d.v+'" in Rahul’s SW QA workflow in one or two sentences, using only verified facts.');
     if(live) $('det-insight').textContent = live;
-    btn.textContent = '✦ Explain this node';
+    btn.textContent = 'Ask about this node →';
   });
   window.addEventListener('resize', function(){ selectNode(activeKey); });
 
@@ -986,17 +993,30 @@ svg,img{display:block}
     var mo = Math.floor(d/30); if(mo < 12) return mo + 'mo ago';
     return Math.floor(mo/12) + 'y ago';
   }
+  var GH_CACHE = 'rb_gh_feed';
+  function showGH(d){
+    $('gh-strip').textContent = 'LIVE GITHUB / ' + d.repos + ' REPOS / ' + d.label.toUpperCase();
+    $('gh-feed').textContent = d.label + ' · ' + d.repos + ' public repos';
+    $('gh-feed').href = d.href;
+  }
   async function loadGH(){
     try{
-      var u = await (await fetch('https://api.github.com/users/rahulbomnalli')).json();
+      var cached = JSON.parse(localStorage.getItem(GH_CACHE) || 'null');
+      if(cached && cached.t && Date.now() - cached.t < 21600000){ showGH(cached); return; }
+    }catch(e){}
+    try{
+      var ur = await fetch('https://api.github.com/users/rahulbomnalli',{headers:{Accept:'application/vnd.github+json'}});
+      if(!ur.ok) throw new Error('rate limited');
+      var u = await ur.json();
       var repos = u.public_repos != null ? u.public_repos : 28;
-      var evs = await (await fetch('https://api.github.com/users/rahulbomnalli/events/public?per_page=10')).json();
+      var er = await fetch('https://api.github.com/users/rahulbomnalli/events/public?per_page=10',{headers:{Accept:'application/vnd.github+json'}});
+      var evs = er.ok ? await er.json() : [];
       var push = (evs||[]).find(function(e){ return e.type === 'PushEvent' && e.repo && e.repo.name; });
       var label = push ? push.repo.name.replace('rahulbomnalli/','') + ' · ' + ago(new Date(push.created_at)) : '28 public repos';
       var href = push ? 'https://github.com/' + push.repo.name : 'https://github.com/rahulbomnalli';
-      $('gh-strip').textContent = 'LIVE GITHUB / ' + repos + ' REPOS / ' + label.toUpperCase();
-      $('gh-feed').textContent = label + ' · ' + repos + ' public repos';
-      $('gh-feed').href = href;
+      var data = {repos:repos, label:label, href:href, t:Date.now()};
+      showGH(data);
+      try{ localStorage.setItem(GH_CACHE, JSON.stringify(data)); }catch(e){}
     }catch(e){ $('gh-strip').textContent = 'GITHUB / github.com/rahulbomnalli'; }
   }
   loadGH();
