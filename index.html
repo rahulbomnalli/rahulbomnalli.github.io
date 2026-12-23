@@ -38,7 +38,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.0
 .backdrop::after{content:"";position:absolute;inset:0;background:url("grain.png") repeat;background-size:72px 72px;opacity:.2}
 .wash-light{position:absolute;inset:-25%;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.26) 50%,transparent 68%);opacity:.6;animation:drift 36s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate3d(-9%,-4%,0)}to{transform:translate3d(10%,5%,0)}}.paused .wash-light,.paused .pulse-dot,.paused .spine a::after{animation-play-state:paused}
-header.top{position:sticky;top:0;z-index:100;background:rgba(243,241,235,.96);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:1px solid var(--line)}
 .top-inner{height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:22px}
 .brand{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:14px;font-weight:700;letter-spacing:-.025em;white-space:nowrap}
 .brand img{width:31px;height:31px;object-fit:cover;border:1px solid var(--line);filter:saturate(.65)}
@@ -54,7 +54,7 @@ nav.primary a:hover,nav.primary a[aria-current]{color:var(--signal)}nav.primary 
 .spine::before,.spine-fill{content:"";position:absolute;top:8px;bottom:8px;left:7px;width:1px;background:var(--line);pointer-events:none}
 .spine-fill{height:calc((100% - 16px)*var(--spine-progress,0));bottom:auto;background:var(--signal);transition:height .24s var(--ease)}
 .spine a{position:relative;width:28px;height:28px;display:grid;place-items:center;flex:0 0 28px;z-index:1;outline-offset:1px}.spine a::before{content:"";width:8px;height:8px;border:1px solid var(--muted);border-radius:50%;background:var(--paper);transition:background .25s,border-color .25s}
-.spine a:hover::before,.spine a[aria-current]::before{background:var(--signal);border-color:var(--signal)}.spine a[aria-current]::after{content:"";position:absolute;inset:7px;border:1px solid var(--signal);border-radius:50%;animation:pulse 2.8s var(--ease) infinite}
+.spine a.passed::before{border-color:var(--signal)}.spine a:hover::before,.spine a[aria-current]::before{background:var(--signal);border-color:var(--signal)}.spine a[aria-current]::after{content:"";position:absolute;inset:7px;border:1px solid var(--signal);border-radius:50%;animation:pulse 2.8s var(--ease) infinite}
 .spine a span{position:absolute;left:26px;white-space:nowrap;background:var(--paper);border:1px solid var(--line);padding:4px 9px;font:500 10px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;visibility:hidden;opacity:0;transition:opacity .2s}
 .spine a:hover span,.spine a:focus-visible span{visibility:visible;opacity:1}
 @keyframes pulse{0%{transform:scale(.7);opacity:.6}75%,100%{transform:scale(1.75);opacity:0}}
@@ -251,7 +251,7 @@ function scrollState(){
    fraction=(active+Math.max(0,Math.min(1,(which-current)/Math.max(1,next-current))))/(sections.length-1)
  }
  spine.style.setProperty("--spine-progress",String(fraction));
- sections.forEach(({a,spine:dot},i)=>{for(const el of [a,dot]){if(!el)continue;if(i===active)el.setAttribute("aria-current","location");else el.removeAttribute("aria-current")}})
+ sections.forEach(({a,spine:dot},i)=>{if(dot)dot.classList.toggle("passed",i<active);for(const el of [a,dot]){if(!el)continue;if(i===active)el.setAttribute("aria-current","location");else el.removeAttribute("aria-current")}})
 }
 window.addEventListener("scroll",()=>{if(!pending){pending=true;requestAnimationFrame(scrollState)}},{passive:true});window.addEventListener("resize",scrollState,{passive:true});scrollState();
 function updateClock(){try{byId("local-clock").textContent="BLR "+new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())+" IST"}catch{}}
