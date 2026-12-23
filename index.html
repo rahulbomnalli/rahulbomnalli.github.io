@@ -13,6 +13,7 @@
 <meta property="og:url" content="https://rahulbomnalli.is-a.dev/">
 <meta property="og:image" content="https://rahulbomnalli.is-a.dev/avatar.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F3F1EB'/%3E%3Cpath d='M4 16h6l3-7 5 14 3-7h7' stroke='%23E8452A' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="avatar.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -49,11 +50,16 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
 
 /* ── continuous video-like corner gradient, quiet opacity ── */
 .grad-base{
-  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.72;
+  position:fixed;inset:-16%;z-index:0;pointer-events:none;opacity:.72;
   background:linear-gradient(125deg,#F3F1EB 0%,#EDEAE2 25%,#F5F2EA 50%,#ECF0EB 75%,#F3F1EB 100%);
-  background-size:260% 260%;animation:gradFlow 18s ease-in-out infinite alternate;
+  background-size:160% 160%;background-position:50% 40%;
+  will-change:transform;animation:gradFlow 26s ease-in-out infinite;
 }
-@keyframes gradFlow{0%{background-position:0% 15%}50%{background-position:65% 75%}100%{background-position:100% 20%}}
+@keyframes gradFlow{
+  0%,100%{transform:translate3d(-3%,-2%,0) scale(1.06)}
+  33%{transform:translate3d(3%,2%,0) scale(1.14)}
+  66%{transform:translate3d(-1%,3%,0) scale(1.09)}
+}
 .grad-corners{position:fixed;inset:-30%;z-index:0;pointer-events:none;opacity:.62}
 .grad-corners span{position:absolute;width:56%;height:56%;will-change:transform;animation-duration:14s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
 /* four corner sources: top-left, top-right, bottom-left, bottom-right */
@@ -75,14 +81,17 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
 /* ── top bar + route progress ── */
 .top{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--top-h);background:rgba(243,241,235,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
 .top-in{width:min(100% - 64px,1240px);margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.mark{display:flex;align-items:center;gap:11px;min-width:0}
+.mark{display:flex;align-items:center;gap:11px;min-width:0;min-height:44px}
 .mark-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid var(--hair-2);flex:0 0 auto}
 .mark-name{font-size:14px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
 .mark-sub{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-left:10px;padding-left:10px;border-left:1px solid var(--hair)}
 .top-right{display:flex;align-items:center;gap:26px}
 .top-right nav{display:flex;gap:22px}
 .top-right nav a{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);transition:color .18s}
+.top-right nav a{position:relative;padding:14px 0}
 .top-right nav a:hover{color:var(--signal)}
+.top-right nav a.active{color:var(--ink)}
+.top-right nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1.5px;background:var(--signal)}
 .top-clock{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
 .top-clock i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--signal);margin-right:8px;vertical-align:middle;animation:blink 2.4s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
@@ -91,10 +100,14 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
 
 .index-sheet{position:fixed;inset:0;z-index:90;background:var(--paper);padding:calc(var(--top-h) + 26px) 24px 30px;display:none;overflow-y:auto}
 .index-sheet.open{display:block}
-.index-sheet a{display:flex;align-items:baseline;gap:16px;font-size:clamp(32px,8.5vw,50px);font-weight:700;letter-spacing:-.04em;line-height:1.15;padding:12px 0;border-bottom:1px solid var(--hair);min-height:60px}
-.index-sheet a span{font-family:var(--mono);font-size:11px;color:var(--signal);letter-spacing:.05em}
+.index-sheet nav a{display:flex;align-items:baseline;gap:16px;font-size:clamp(32px,8.5vw,50px);font-weight:700;letter-spacing:-.04em;line-height:1.15;padding:12px 0;border-bottom:1px solid var(--hair);min-height:60px}
+.index-sheet nav a span{font-family:var(--mono);font-size:11px;color:var(--signal);letter-spacing:.05em}
 .index-foot{margin-top:28px;font-family:var(--mono);font-size:11px;color:var(--muted);line-height:2.1}
-.index-foot a{color:var(--ink);border:none;padding:0;font-size:11px;font-weight:400;letter-spacing:.04em}
+.index-foot > div:first-child{margin-bottom:6px}
+.index-foot a{color:var(--ink);font-size:11px;letter-spacing:.04em}
+.index-foot-links{display:flex;gap:24px;margin-top:2px}
+.index-foot-links a{display:inline-flex;align-items:center;min-height:44px}
+.index-foot a:hover{color:var(--signal)}
 
 /* ── hero: name is the title ── */
 .hero{position:relative;padding:calc(var(--top-h) + 40px) 0 42px;min-height:92svh;display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid var(--hair)}
@@ -137,6 +150,7 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
 .topo-svg{width:100%;height:auto;overflow:visible}
 .zone-line{stroke:var(--hair);stroke-width:1;stroke-dasharray:3 5}
 .zone-label{font-family:var(--mono);font-size:9px;letter-spacing:.08em;fill:var(--muted);text-transform:uppercase}
+.svg-mobile .zone-label{fill:var(--ink-soft);opacity:.85}
 .edge{stroke:var(--hair-2);stroke-width:1.2;fill:none;transition:stroke .2s,stroke-width .2s}
 .edge.feedback{stroke-dasharray:4 5;stroke:var(--hair-2)}
 .edge.lit{stroke:var(--signal);stroke-width:1.8}
@@ -150,7 +164,7 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
 .node.is-active .node-ring{animation:nodeRing 1.8s ease-out infinite}
 @keyframes nodeRing{0%{opacity:.75;transform:scale(.9)}100%{opacity:0;transform:scale(2)}}
 .node:hover .node-box{stroke:var(--signal)}
-.node-label{font-family:var(--mono);font-size:9px;letter-spacing:.04em;fill:var(--ink-soft);text-transform:uppercase;pointer-events:none}
+.node-label{font-family:var(--mono);font-size:9px;letter-spacing:.04em;fill:var(--ink-soft);text-transform:uppercase;text-anchor:middle;pointer-events:none}
 .node.is-active .node-label{fill:var(--signal);font-weight:500}
 .packet{fill:var(--signal);pointer-events:none}
 .packet.pale{fill:rgba(199,51,30,.45)}
@@ -161,8 +175,9 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
 .det-fact{font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6}
 .det-insight{font-size:15px;line-height:1.7;color:var(--ink-soft)}
 .det-ai{margin-top:8px}
-.ai-node-btn{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--signal);border-bottom:1px solid rgba(199,51,30,.35);padding:4px 0;min-height:44px;display:inline-flex;align-items:center}
-.ai-node-btn:hover{border-color:var(--signal)}
+.ai-node-btn{position:relative;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--signal);padding:4px 0;min-height:44px;display:inline-flex;align-items:center}
+.ai-node-btn::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:1px;background:rgba(199,51,30,.35);transition:background .18s}
+.ai-node-btn:hover::after{background:var(--signal)}
 .topo-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;margin-top:14px;border-top:1px solid var(--hair)}
 .trace-btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;transition:background .18s,color .18s,border-color .18s;white-space:nowrap}
 .trace-btn:hover{background:var(--ink);color:var(--paper)}
@@ -199,7 +214,7 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
 .spine-track{position:absolute;top:0;bottom:0;left:calc(50% - .5px);width:1px;background:var(--hair);pointer-events:none}
 .spine-fill{position:absolute;top:0;left:0;width:1px;height:0;background:var(--signal);box-shadow:0 0 8px rgba(199,51,30,.4);transition:height .08s linear}
 .spine-fill::after{content:"";position:absolute;bottom:-3px;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 5px rgba(199,51,30,.11)}
-.hop{position:relative;padding:80px 0;border-bottom:1px solid var(--hair);content-visibility:auto;contain-intrinsic-size:auto 560px}
+.hop{position:relative;padding:80px 0;border-bottom:1px solid var(--hair)}
 .hop:last-child{border-bottom:none}
 .hop-node{position:absolute;top:80px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:var(--paper);border:1px solid var(--hair-2);z-index:3;transition:border-color .3s,background .3s,box-shadow .3s}
 .hop.passed .hop-node{border-color:var(--signal);background:var(--signal);box-shadow:0 0 0 6px rgba(199,51,30,.1)}
@@ -256,16 +271,18 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
 .edu-block{margin-top:28px;padding-top:20px;border-top:1px solid var(--hair)}
 .edu-block h3{font-size:20px;font-weight:600;letter-spacing:-.025em;margin-bottom:4px}
 .edu-block p{font-size:14px;color:var(--ink-soft);line-height:1.7}
+#gh-feed{display:inline-block;padding:14px 0;margin:-14px 0}
 .certs{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.02em}
 .certs span::before{content:"+";color:var(--signal);margin-right:7px}
 
 /* ── real simple mail form ── */
-.contact-grid{margin-top:30px;border-top:1px solid var(--ink);padding-top:24px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:start}
-.mail-direct{font-size:clamp(20px,2.4vw,30px);font-weight:700;letter-spacing:-.04em;border-bottom:2px solid var(--signal);padding-bottom:5px;display:inline-block;word-break:break-word}
+.contact-grid{margin-top:30px;border-top:1px solid var(--ink);padding-top:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+.contact-direct{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.mail-direct{font-family:var(--sans);font-size:clamp(21px,2.7vw,33px);font-weight:700;letter-spacing:-.035em;border-bottom:2px solid var(--signal);padding:10px 0 4px;display:inline-block;overflow-wrap:anywhere}
 .mail-direct:hover{color:var(--signal)}
-.mail-links{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;margin-top:20px}
-.mail-links a{border-bottom:1px solid var(--hair-2);padding:10px 0;display:inline-block}
-.mail-links a:hover{color:var(--signal);border-color:var(--signal)}
+.mail-links{display:flex;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+.mail-links a{padding:12px 0;min-height:44px;display:inline-flex;align-items:center;background:linear-gradient(var(--hair-2),var(--hair-2)) left calc(50% + 11px)/100% 1px no-repeat}
+.mail-links a:hover{color:var(--signal);background-image:linear-gradient(var(--signal),var(--signal))}
 .form{border:1px solid var(--hair);border-radius:12px;background:rgba(255,255,255,.5);padding:20px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
@@ -284,7 +301,7 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
 
 .footer{position:relative;z-index:2;padding:24px 0 calc(34px + env(safe-area-inset-bottom));border-top:1px solid var(--hair)}
 .footer-in{width:min(100% - 64px,1240px);margin:0 auto;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.footer-in a{display:inline-block;padding:6px 0}
+.footer-in a{display:inline-flex;align-items:center;min-height:44px;padding:0}
 .footer-in a:hover{color:var(--signal)}
 .rise{opacity:0;transform:translate3d(0,14px,0);transition:opacity .55s ease,transform .55s ease}
 .rise.in{opacity:1;transform:translate3d(0,0,0)}
@@ -294,6 +311,11 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
   .mark-sub,.top-right nav,.top-clock{display:none}
   .menu-btn{display:block;min-width:44px;text-align:right;padding:10px 4px 10px 10px}
 }
+@media (min-width:761px) and (pointer:coarse){
+  .hero-links .link-line{min-height:44px;display:inline-flex;align-items:center;border-bottom:none;background:linear-gradient(var(--ink),var(--ink)) left calc(50% + 12px)/100% 1px no-repeat}
+  .hero-links .link-line:hover{background-image:linear-gradient(var(--signal),var(--signal))}
+  .footer-in a{min-height:44px}
+}
 @media (max-width:1080px){
   .ai-grid,.topo-detail,.contact-grid{grid-template-columns:1fr;gap:24px}
   .hop-grid{grid-template-columns:1fr;gap:24px}
@@ -301,6 +323,13 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
   .rt-head span:last-child,.rt-body{grid-column:2}
   .rt-body{grid-row:2}
   .spine-track,.hop-node{display:none}
+}
+@media (min-width:761px) and (max-width:1020px){
+  .top-in{width:min(100% - 40px,1240px);gap:12px}
+  .mark-sub{display:none}
+  .top-right{gap:16px}
+  .top-right nav{gap:15px}
+  .top-clock{display:none}
 }
 @media (max-width:760px){
   :root{--top-h:56px}
@@ -320,7 +349,8 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
   .hero-desc{font-size:14px;line-height:1.7}
   .hero-links{gap:12px}
   .hero-links .link-solid{width:100%;justify-content:center}
-  .hero-links .link-line{min-height:44px;display:inline-flex;align-items:center}
+  .hero-links .link-line{min-height:44px;display:inline-flex;align-items:center;border-bottom:none;background:linear-gradient(var(--ink),var(--ink)) left calc(50% + 12px)/100% 1px no-repeat}
+  .hero-links .link-line:hover{background-image:linear-gradient(var(--signal),var(--signal))}
   .topo-section{padding:48px 0 54px}
   .topo-head h2{font-size:30px}
   .topo-frame{border-radius:10px}
@@ -340,7 +370,7 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
   .ai-box{padding:14px}
   .ai-form{flex-wrap:wrap}
   .ai-send{width:100%}
-  .hop{padding:50px 0;contain-intrinsic-size:auto 680px}
+  .hop{padding:50px 0}
   .hop-title{font-size:clamp(29px,7.8vw,42px)}
   .hop-lead{font-size:15px}
   .principles{grid-template-columns:1fr;gap:14px}
@@ -389,10 +419,11 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
     </a>
     <div class="top-right">
       <nav aria-label="Primary">
-        <a href="#topology">Topology</a>
-        <a href="#ask">Ask RB</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
+        <a href="#topology" data-spy="topology">Topology</a>
+        <a href="#ask" data-spy="ask">Ask RB</a>
+        <a href="#experience" data-spy="experience">Work</a>
+        <a href="#projects" data-spy="projects">Projects</a>
+        <a href="#contact" data-spy="contact">Contact</a>
       </nav>
       <span class="top-clock"><i aria-hidden="true"></i><span id="clock-top">BLR --:--</span></span>
       <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="index-sheet">Index</button>
@@ -413,9 +444,11 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
   </nav>
   <div class="index-foot">
     <div>Bengaluru, India · <span id="clock-sheet">--:-- IST</span></div>
-    <a href="mailto:rahulbomnalli@gmail.com">rahulbomnalli@gmail.com</a><br>
-    <a href="https://github.com/rahulbomnalli" target="_blank" rel="noopener noreferrer">GitHub</a> &nbsp;/&nbsp;
-    <a href="https://www.linkedin.com/in/rahulbomnalli/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <div><a href="mailto:rahulbomnalli@gmail.com">rahulbomnalli@gmail.com</a></div>
+    <div class="index-foot-links">
+      <a href="https://github.com/rahulbomnalli" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/rahulbomnalli/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
   </div>
 </div>
 
@@ -486,54 +519,54 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
             <circle class="packet pale" r="2.5" aria-hidden="true"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite" path="M70 120 H250 V235 H330 Q350 235 350 215 V140 Q350 120 370 120 H450 V235 H530 Q550 235 550 215 V140 Q550 120 570 120 H660 V235 H780 Q800 235 800 215 V195 Q800 175 820 175 H890"/></animateMotion></circle>
             <circle class="packet pale" r="2.2" aria-hidden="true"><animateMotion dur="6s" repeatCount="indefinite" path="M660 235 V292 H250 V235"/></animateMotion></circle>
             <g class="nodes">
-              <g class="node" data-node="optical" data-edge="M70 235 V120" transform="translate(70,235)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-32" y="24">OPTICAL</text></g>
-              <g class="node" data-node="domain" data-edge="M70 120 H250" transform="translate(70,120)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-28" y="-16">NOKIA NFs</text></g>
-              <g class="node" data-node="python" data-edge="M250 120 V235" transform="translate(250,120)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-18" y="-16">PYTHON</text></g>
-              <g class="node" data-node="robot" data-edge="M250 235 H330 Q350 235 350 215 V140 Q350 120 370 120 H450" transform="translate(250,235)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-30" y="24">ROBOT</text></g>
-              <g class="node" data-node="bed" data-edge="M450 120 V235" transform="translate(450,120)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-26" y="-16">DOCKER / K8s</text></g>
-              <g class="node" data-node="ci" data-edge="M450 235 H530 Q550 235 550 215 V140 Q550 120 570 120 H660" transform="translate(450,235)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-8" y="24">CI</text></g>
-              <g class="node" data-node="logs" data-edge="M660 120 V235" transform="translate(660,120)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-16" y="-16">LOGS</text></g>
-              <g class="node" data-node="root" data-edge="M660 235 H780 Q800 235 800 215 V195 Q800 175 820 175 H890" transform="translate(660,235)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-26" y="24">ROOT CAUSE</text></g>
-              <g class="node" data-node="release" data-edge="" transform="translate(890,175)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-8" y="-8" width="16" height="16" rx="3"/><text class="node-label" x="-32" y="-18">VERIFIED</text></g>
+              <g class="node" data-node="optical" data-edge="M70 235 V120" transform="translate(70,235)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="24">OPTICAL</text></g>
+              <g class="node" data-node="domain" data-edge="M70 120 H250" transform="translate(70,120)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="-16">NOKIA NFs</text></g>
+              <g class="node" data-node="python" data-edge="M250 120 V235" transform="translate(250,120)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="-16">PYTHON</text></g>
+              <g class="node" data-node="robot" data-edge="M250 235 H330 Q350 235 350 215 V140 Q350 120 370 120 H450" transform="translate(250,235)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="24">ROBOT</text></g>
+              <g class="node" data-node="bed" data-edge="M450 120 V235" transform="translate(450,120)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="-16">DOCKER / K8s</text></g>
+              <g class="node" data-node="ci" data-edge="M450 235 H530 Q550 235 550 215 V140 Q550 120 570 120 H660" transform="translate(450,235)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="24">CI</text></g>
+              <g class="node" data-node="logs" data-edge="M660 120 V235" transform="translate(660,120)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="-16">LOGS</text></g>
+              <g class="node" data-node="root" data-edge="M660 235 H780 Q800 235 800 215 V195 Q800 175 820 175 H890" transform="translate(660,235)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="24">ROOT CAUSE</text></g>
+              <g class="node" data-node="release" data-edge="" transform="translate(890,175)"><circle class="node-hit" r="24"/><circle class="node-ring" r="14"/><rect class="node-box" x="-8" y="-8" width="16" height="16" rx="3"/><text class="node-label" x="0" y="-18">VERIFIED</text></g>
             </g>
           </svg>
 
-          <svg class="topo-svg svg-mobile" viewBox="0 0 320 560" role="group" aria-label="SW QA Engineer workflow topology">
+          <svg class="topo-svg svg-mobile" viewBox="0 0 320 400" role="group" aria-label="SW QA Engineer workflow topology">
             <g aria-hidden="true">
-              <line class="zone-line" x1="14" y1="108" x2="306" y2="108"/>
-              <line class="zone-line" x1="14" y1="216" x2="306" y2="216"/>
-              <line class="zone-line" x1="14" y1="336" x2="306" y2="336"/>
-              <line class="zone-line" x1="14" y1="456" x2="306" y2="456"/>
-              <text class="zone-label" x="16" y="20">01 INPUT</text>
-              <text class="zone-label" x="16" y="128">02 BUILD</text>
-              <text class="zone-label" x="16" y="236">03 RUNTIME</text>
-              <text class="zone-label" x="16" y="356">04 OBSERVE</text>
-              <text class="zone-label" x="16" y="476">05 OUTPUT</text>
+              <line class="zone-line" x1="14" y1="74" x2="306" y2="74"/>
+              <line class="zone-line" x1="14" y1="150" x2="306" y2="150"/>
+              <line class="zone-line" x1="14" y1="230" x2="306" y2="230"/>
+              <line class="zone-line" x1="14" y1="306" x2="306" y2="306"/>
+              <text class="zone-label" x="16" y="14">01 INPUT</text>
+              <text class="zone-label" x="16" y="67">02 BUILD</text>
+              <text class="zone-label" x="16" y="143">03 RUNTIME</text>
+              <text class="zone-label" x="16" y="223">04 OBSERVE</text>
+              <text class="zone-label" x="16" y="299">05 OUTPUT</text>
             </g>
             <g class="edges" aria-hidden="true">
-              <path class="edge" d="M70 70 H235"/>
-              <path class="edge" d="M235 70 V92 Q235 108 219 108 H86 Q70 108 70 124 V160"/>
-              <path class="edge" d="M70 160 H235"/>
-              <path class="edge" d="M235 160 V184 Q235 200 219 200 H86 Q70 200 70 216 V280"/>
-              <path class="edge" d="M70 280 H235"/>
-              <path class="edge" d="M235 280 V304 Q235 320 219 320 H86 Q70 320 70 336 V400"/>
-              <path class="edge" d="M70 400 H235"/>
-              <path class="edge" d="M235 400 V428 Q235 444 219 444 H176 Q160 444 160 460 V512"/>
-              <path class="edge feedback" d="M235 400 H298 V160 H70"/>
-              <text class="loop-label" x="196" y="280">FEEDBACK</text>
+              <path class="edge" d="M70 44 H235"/>
+              <path class="edge" d="M235 44 V58 Q235 74 219 74 H86 Q70 74 70 90 V118"/>
+              <path class="edge" d="M70 118 H235"/>
+              <path class="edge" d="M235 118 V132 Q235 150 219 150 H86 Q70 150 70 166 V198"/>
+              <path class="edge" d="M70 198 H235"/>
+              <path class="edge" d="M235 198 V212 Q235 230 219 230 H86 Q70 230 70 246 V274"/>
+              <path class="edge" d="M70 274 H235"/>
+              <path class="edge" d="M235 274 V288 Q235 306 219 306 H176 Q160 306 160 322 V356"/>
+              <path class="edge feedback" d="M235 274 H298 V118 H70"/>
+              <text class="loop-label" x="248" y="164">FEEDBACK</text>
             </g>
-            <circle class="packet" r="3.5" aria-hidden="true"><animateMotion dur="7s" repeatCount="indefinite" path="M70 70 H235 V92 Q235 108 219 108 H86 Q70 108 70 124 V160 H235 V184 Q235 200 219 200 H86 Q70 200 70 216 V280 H235 V304 Q235 320 219 320 H86 Q70 320 70 336 V400 H235 V428 Q235 444 219 444 H176 Q160 444 160 460 V512"/></animateMotion></circle>
-            <circle class="packet pale" r="2.6" aria-hidden="true"><animateMotion dur="6s" repeatCount="indefinite" path="M235 400 H298 V160 H70"/></animateMotion></circle>
+            <circle class="packet" r="3.5" aria-hidden="true"><animateMotion dur="7s" repeatCount="indefinite" path="M70 44 H235 V58 Q235 74 219 74 H86 Q70 74 70 90 V118 H235 V132 Q235 150 219 150 H86 Q70 150 70 166 V198 H235 V212 Q235 230 219 230 H86 Q70 230 70 246 V274 H235 V288 Q235 306 219 306 H176 Q160 306 160 322 V356"/></animateMotion></circle>
+            <circle class="packet pale" r="2.6" aria-hidden="true"><animateMotion dur="6s" repeatCount="indefinite" path="M235 274 H298 V118 H70"/></animateMotion></circle>
             <g class="nodes">
-              <g class="node" data-node="optical" data-edge="M70 70 H235" transform="translate(70,70)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-30" y="-14">OPTICAL</text></g>
-              <g class="node" data-node="domain" data-edge="M235 70 V92 Q235 108 219 108 H86 Q70 108 70 124 V160" transform="translate(235,70)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-30" y="-14">NOKIA NFs</text></g>
-              <g class="node" data-node="python" data-edge="M70 160 H235" transform="translate(70,160)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-22" y="-14">PYTHON</text></g>
-              <g class="node" data-node="robot" data-edge="M235 160 V184 Q235 200 219 200 H86 Q70 200 70 216 V280" transform="translate(235,160)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-20" y="-14">ROBOT</text></g>
-              <g class="node" data-node="bed" data-edge="M70 280 H235" transform="translate(70,280)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-30" y="-14">DOCKER/K8s</text></g>
-              <g class="node" data-node="ci" data-edge="M235 280 V304 Q235 320 219 320 H86 Q70 320 70 336 V400" transform="translate(235,280)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-8" y="-14">CI</text></g>
-              <g class="node" data-node="logs" data-edge="M70 400 H235" transform="translate(70,400)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-16" y="-14">LOGS</text></g>
-              <g class="node" data-node="root" data-edge="M235 400 V428 Q235 444 219 444 H176 Q160 444 160 460 V512" transform="translate(235,400)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="-30" y="-14">ROOT CAUSE</text></g>
-              <g class="node" data-node="release" data-edge="" transform="translate(160,512)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-8" y="-8" width="16" height="16" rx="3"/><text class="node-label" x="-28" y="24">VERIFIED</text></g>
+              <g class="node" data-node="optical" data-edge="M70 44 H235" transform="translate(70,44)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="-14">OPTICAL</text></g>
+              <g class="node" data-node="domain" data-edge="M235 44 V58 Q235 74 219 74 H86 Q70 74 70 90 V118" transform="translate(235,44)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="-14">NOKIA NFs</text></g>
+              <g class="node" data-node="python" data-edge="M70 118 H235" transform="translate(70,118)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="-14">PYTHON</text></g>
+              <g class="node" data-node="robot" data-edge="M235 118 V132 Q235 150 219 150 H86 Q70 150 70 166 V198" transform="translate(235,118)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="-14">ROBOT</text></g>
+              <g class="node" data-node="bed" data-edge="M70 198 H235" transform="translate(70,198)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="-14">DOCKER/K8s</text></g>
+              <g class="node" data-node="ci" data-edge="M235 198 V212 Q235 230 219 230 H86 Q70 230 70 246 V274" transform="translate(235,198)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="-14">CI</text></g>
+              <g class="node" data-node="logs" data-edge="M70 274 H235" transform="translate(70,274)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="-14">LOGS</text></g>
+              <g class="node" data-node="root" data-edge="M235 274 V288 Q235 306 219 306 H176 Q160 306 160 322 V356" transform="translate(235,274)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-7" y="-7" width="14" height="14" rx="3"/><text class="node-label" x="0" y="-14">ROOT CAUSE</text></g>
+              <g class="node" data-node="release" data-edge="" transform="translate(160,356)"><circle class="node-hit" r="28"/><circle class="node-ring" r="14"/><rect class="node-box" x="-8" y="-8" width="16" height="16" rx="3"/><text class="node-label" x="0" y="24">VERIFIED</text></g>
             </g>
           </svg>
         </div>
@@ -729,7 +762,7 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
         </div>
         <div class="rise">
           <div class="contact-grid">
-            <div>
+            <div class="contact-direct">
               <a class="mail-direct" href="mailto:rahulbomnalli@gmail.com">rahulbomnalli@gmail.com</a>
               <div class="mail-links">
                 <a href="https://www.linkedin.com/in/rahulbomnalli/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -857,16 +890,21 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
   tick(); setInterval(tick, 15000);
 
   var menuBtn = $('menu-btn'), sheet = $('index-sheet');
-  function setMenu(open){
+  var pageRegions = [document.querySelector('main'), document.querySelector('.footer')];
+  function setMenu(open, restore){
+    if(open === sheet.classList.contains('open')) return;
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.textContent = open ? 'Close' : 'Index';
     sheet.classList.toggle('open', open);
     sheet.setAttribute('aria-hidden', String(!open));
     document.body.style.overflow = open ? 'hidden' : '';
+    pageRegions.forEach(function(r){ if(r) r.toggleAttribute('inert', open); });
+    if(open){ var first = sheet.querySelector('a'); if(first) first.focus({preventScroll:true}); }
+    else if(restore) menuBtn.focus({preventScroll:true});
   }
-  menuBtn.addEventListener('click', function(){ setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
-  Array.prototype.slice.call(sheet.querySelectorAll('a')).forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
-  window.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+  menuBtn.addEventListener('click', function(){ setMenu(menuBtn.getAttribute('aria-expanded') !== 'true', true); });
+  Array.prototype.slice.call(sheet.querySelectorAll('a')).forEach(function(a){ a.addEventListener('click', function(){ setMenu(false, true); }); });
+  window.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false, true); });
 
   // ── Topology interaction ──
   var allNodes = Array.prototype.slice.call(document.querySelectorAll('.node'));
@@ -932,6 +970,10 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
 
   var progress = $('route-progress'), fill = $('spine-fill'), route = $('route');
   var hops = Array.prototype.slice.call(document.querySelectorAll('.hop'));
+  var spyLinks = Array.prototype.slice.call(document.querySelectorAll('.top-right nav a[data-spy]'));
+  var spyMap = ['topology','ask','profile','experience','projects','skills','contact'].map(function(id){
+    return {id:id, el:document.getElementById(id), a:document.querySelector('.top-right nav a[data-spy="' + (id==='profile'||id==='skills' ? '' : id) + '"]')};
+  });
   var ticking = false;
   function updateScroll(){
     ticking = false;
@@ -944,6 +986,13 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
     }
     var line = vh * 0.55;
     hops.forEach(function(h){ h.classList.toggle('passed', h.getBoundingClientRect().top < line); });
+    var spyLine = vh * 0.4, current = null;
+    spyMap.forEach(function(m){ if(m.el && m.el.getBoundingClientRect().top <= spyLine) current = m.a; });
+    spyLinks.forEach(function(a){
+      var on = a === current;
+      a.classList.toggle('active', on);
+      if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
   }
   window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(updateScroll); } }, {passive:true});
   window.addEventListener('resize', updateScroll);
@@ -995,7 +1044,7 @@ main,.topo-section,.ai-section,.hop{scroll-margin-top:var(--top-h)}
   }
   var GH_CACHE = 'rb_gh_feed';
   function showGH(d){
-    $('gh-strip').textContent = 'LIVE GITHUB / ' + d.repos + ' REPOS / ' + d.label.toUpperCase();
+    $('gh-strip').textContent = 'LIVE GITHUB / ' + d.repos + ' REPOS / ' + d.label.toUpperCase().replace(/ /g, '\u00a0');
     $('gh-feed').textContent = d.label + ' · ' + d.repos + ' public repos';
     $('gh-feed').href = d.href;
   }
