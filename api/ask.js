@@ -2,7 +2,7 @@
 // Set GEMINI_API_KEY as a secret (NOT in this file or in index.html).
 // Cloudflare Worker example: wrangler secret put GEMINI_API_KEY
 const PROFILE_TEXT = `Name: Rahul Bomnalli. Location: Bengaluru, Karnataka, India. Email: rahulbomnalli@gmail.com.
-Current role: SW QA Engineer 1 at Nokia, Bengaluru (2026 - present, full-time). Works on automated testing for optical transport and Ethernet services at Nokia (Network Infrastructure); focus on test automation, API/integration testing, log analysis and quality for cloud-native telecom software.
+Current role: SW QA Engineer 1 at Nokia, Bengaluru (2026 - present, full-time). Works on automated testing for optical transport and Ethernet services at Nokia.
 Previous role at Nokia (a separate, earlier role): Student Intern, Nokia, Bengaluru, Sep 2025 - Jul 2026 (11 months, on-site). Engineered end-to-end Python and Robot Framework automation test suites for cloud-native telecom network functions; built functional, integration and performance suites in Docker and Kubernetes containerized test beds; root-caused multi-service failures through log analysis and CI triage.
 Earlier experience: AI-ML Development Intern at Next24tech Technology & Services, Aug 2024 - Sep 2024, working on AI/ML systems for road lane detection and plant leaf disease detection.
 Earlier experience: Coding & Programming Intern with Samsung Innovation Campus, Jun 2023 - Dec 2023, selected among 35 students; data structures, algorithms and Python data analysis; MAANG stock analysis project.
