@@ -289,11 +289,26 @@ main{position:relative;z-index:2}
 .field input::placeholder,.field textarea::placeholder{color:#666B65;opacity:1}
 .field-foot{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .form-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
-.form-submit{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:58px;padding:0 7px 0 22px;border-radius:0;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;transition:background .18s}
-.form-submit .fs-arrow{display:grid;place-items:center;width:44px;height:44px;background:var(--signal);color:#fff;font-size:16px;line-height:1;transition:transform .2s,background .18s,color .18s}
-.form-submit:hover{background:var(--signal)}
-.form-submit:hover .fs-arrow{background:var(--paper);color:var(--ink);transform:translate(2px,-2px)}
-.form-submit:disabled{opacity:.65;cursor:progress}
+/* ── slide to send ── */
+.slide{margin-top:2px}
+.slide-track{position:relative;display:flex;align-items:center;height:62px;background:var(--ink);color:#fff;border-radius:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
+.slide-track:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.slide.is-dragging .slide-track{cursor:grabbing}
+.slide-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--signal);transition:width .26s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:1}
+.slide-label{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:9px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:#fff;pointer-events:none;padding-left:12px;white-space:nowrap;overflow:hidden;transition:opacity .15s ease}
+.slide-label span{display:inline-block;animation:nudge 1.7s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.slide-pct{position:absolute;left:22px;top:0;bottom:0;z-index:2;display:flex;align-items:center;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#fff;pointer-events:none;opacity:0;transition:opacity .15s ease;white-space:nowrap}
+.slide-thumb{position:absolute;left:6px;top:6px;bottom:6px;z-index:3;width:56px;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:18px;line-height:1;transition:transform .26s cubic-bezier(.2,.8,.2,1),background .18s,color .18s;will-change:transform;pointer-events:none}
+.slide:not(.is-dragging):not(.is-sending):not(.is-sent) .slide-track:hover .slide-thumb{background:var(--signal);color:#fff}
+.slide.is-dragging .slide-fill,.slide.is-dragging .slide-thumb{transition:none}
+.slide.is-dragging .slide-label{opacity:0}
+.slide.is-dragging .slide-pct{opacity:1}
+.slide.is-sending .slide-thumb{animation:pulseThumb .85s ease-in-out infinite}
+@keyframes pulseThumb{0%,100%{opacity:.5}50%{opacity:1}}
+.slide.is-sending .slide-fill,.slide.is-sent .slide-fill{width:100% !important}
+.slide.is-sent .slide-label span{animation:none}
+.slide-hint{margin-top:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .form-msg{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.035em;line-height:1.7;color:var(--muted);min-height:17px}
 .form-msg.ok{color:var(--ink)}
 .form-msg.err{color:var(--signal)}
@@ -306,6 +321,44 @@ main{position:relative;z-index:2}
 .footer-in a:hover{color:var(--signal)}
 .js .rise{opacity:0;transform:translate3d(0,14px,0);transition:opacity .55s ease,transform .55s ease}
 .js .rise.in{opacity:1;transform:translate3d(0,0,0)}
+
+/* ── keyword ticker band ── */
+.ticker{position:relative;overflow:hidden;border-bottom:1px solid var(--hair);background:rgba(243,241,235,.34);padding:12px 0}
+.ticker-track{display:flex;width:max-content;animation:tickerMove 44s linear infinite;will-change:transform}
+.ticker-group{display:flex;align-items:center;gap:24px;padding-right:24px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+.ticker-group i{font-style:normal;font-size:6px;color:var(--signal);line-height:1}
+@keyframes tickerMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.scroll-cue i{display:inline-block;font-style:normal;margin-left:6px;animation:cueBob 1.8s ease-in-out infinite}
+@keyframes cueBob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.xp-logo{transition:transform .2s ease,border-color .2s ease}
+.xp-logo:hover{transform:translateY(-2px);border-color:var(--ink)}
+
+/* ── custom schematic cursor (fine pointers only) ── */
+.cursor,.cursor-dot{display:none}
+@media (hover:hover) and (pointer:fine){
+  html.has-cursor,html.has-cursor *{cursor:none !important}
+  .cursor{display:block;position:fixed;left:0;top:0;z-index:9999;width:0;height:0;pointer-events:none;mix-blend-mode:difference;opacity:0;transition:opacity .2s ease;will-change:transform}
+  .cursor-box{position:absolute;left:0;top:0;width:30px;height:30px;transform:translate(-50%,-50%);border:1px solid #fff;background:transparent;transition:width .2s cubic-bezier(.2,.8,.2,1),height .2s cubic-bezier(.2,.8,.2,1),background .18s ease,border-color .18s ease}
+  .cursor-dot{display:block;position:fixed;left:0;top:0;z-index:9999;width:4px;height:4px;margin:-2px 0 0 -2px;background:#fff;pointer-events:none;mix-blend-mode:difference;opacity:0;transition:opacity .2s ease;will-change:transform}
+  .cursor.is-on,.cursor-dot.is-on{opacity:1}
+  .cursor.is-link .cursor-box{width:52px;height:52px;background:#fff}
+  .cursor.is-text .cursor-box{width:2px;height:28px;background:#fff;border-color:transparent}
+  .cursor.is-drag .cursor-box{width:16px;height:16px;background:#fff}
+  .cursor.is-down:not(.is-link):not(.is-text):not(.is-drag) .cursor-box{width:20px;height:20px}
+  .cursor.is-link ~ .cursor-dot,.cursor.is-drag ~ .cursor-dot{opacity:0 !important}
+}
+
+/* ── tactile press feedback on touch devices ── */
+@media (hover:none){
+  .link-solid:active{background:var(--signal);transform:scale(.985)}
+  .packet:active{padding-left:8px}
+  .packet:active .p-title{color:var(--signal)}
+  .topic:active{border-color:var(--ink)}
+  .cs-links a:active{background:var(--ink);color:var(--paper)}
+  .ai-chip:active{border-color:var(--signal);color:var(--signal)}
+  .copy-btn:active{background:var(--ink);color:var(--paper)}
+  .xp-logo:active{transform:translateY(-2px)}
+}
 
 /* ── responsive ── */
 @media (max-width:1080px){
@@ -393,13 +446,25 @@ main{position:relative;z-index:2}
   .xp-role-title{font-size:22px}
   .mail-direct{font-size:20px}
   .topic{padding:0 12px}
-  .form-submit{padding-left:16px}
+  .slide-thumb{width:52px}
+  .slide-label{font-size:10px;letter-spacing:.1em}
+  .slide-hint{font-size:9px}
+}
+@media (forced-colors: active){
+  .cursor,.cursor-dot{display:none !important}
+  html.has-cursor,html.has-cursor *{cursor:auto !important}
+  .slide-track{border:1px solid ButtonText}
+  .slide-fill{background:Highlight}
+  .slide-thumb{border:1px solid ButtonText;background:ButtonText;color:ButtonFace}
+  .slide-label,.slide-pct{color:ButtonFace}
 }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
   .js .rise{opacity:1;transform:none}
   .grad-sheen{display:none}
+  .ticker-track{animation:none}
+  .slide-label span,.scroll-cue i{animation:none}
 }
 </style>
 </head>
@@ -465,20 +530,45 @@ main{position:relative;z-index:2}
     <div class="wrap hero-main">
       <div class="identity enter d1">
         <div class="avatar-wrap"><img class="avatar" src="avatar.jpg" alt="Rahul Bomnalli" width="78" height="78"></div>
-        <div class="identity-txt"><b>SW QA Engineer 1 · Nokia</b><span>Python · Robot Framework · Optical transport &amp; Ethernet</span></div>
+        <div class="identity-txt"><b>SW QA Engineer 1 · Nokia</b><span>Python · Robot Framework · Telecom QA</span></div>
       </div>
       <h1 class="display enter d1">Rahul<br><span class="thin">Bomnalli</span></h1>
-      <p class="hero-role enter d2">SW QA Engineer 1 at <em>Nokia</em> — Python &amp; Robot Framework automation for optical transport, Ethernet services and cloud-native telecom.</p>
+      <p class="hero-role enter d2">SW QA Engineer 1 at <em>Nokia</em>, Bengaluru — making sure optical transport and Ethernet software works before it ships.</p>
       <div class="hero-links enter d3">
         <a class="link-solid" href="#experience"><span>See the experience</span><span class="ls-arrow" aria-hidden="true">↓</span></a>
         <a class="link-line" href="#contact">Send a message</a>
       </div>
     </div>
     <div class="wrap hero-meta enter d3">
-      <span>Scroll to explore</span>
+      <span class="scroll-cue">Scroll to explore<i aria-hidden="true">↓</i></span>
       <span>Currently — SW QA Engineer 1 at Nokia</span>
     </div>
   </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>Open to Python / Backend / QA-SDET / AI-ML</span><i>◆</i>
+        <span>SW QA Engineer 1 at Nokia</span><i>◆</i>
+        <span>Bengaluru, India</span><i>◆</i>
+        <span>Python · Robot Framework</span><i>◆</i>
+        <span>Optical transport &amp; Ethernet</span><i>◆</i>
+        <span>Docker · Kubernetes · OpenShift</span><i>◆</i>
+        <span>Ask RB anything</span><i>◆</i>
+        <span>Slide to send a message</span><i>◆</i>
+      </div>
+      <div class="ticker-group">
+        <span>Open to Python / Backend / QA-SDET / AI-ML</span><i>◆</i>
+        <span>SW QA Engineer 1 at Nokia</span><i>◆</i>
+        <span>Bengaluru, India</span><i>◆</i>
+        <span>Python · Robot Framework</span><i>◆</i>
+        <span>Optical transport &amp; Ethernet</span><i>◆</i>
+        <span>Docker · Kubernetes · OpenShift</span><i>◆</i>
+        <span>Ask RB anything</span><i>◆</i>
+        <span>Slide to send a message</span><i>◆</i>
+      </div>
+    </div>
+  </div>
 
   <div class="route" id="route">
     <div class="spine-track" aria-hidden="true"><div class="spine-fill" id="spine-fill"></div></div>
@@ -515,10 +605,9 @@ main{position:relative;z-index:2}
                   <p class="xp-when"><span class="xp-now">Current</span>2026 — Present</p>
                 </div>
                 <ul class="xp-points">
-                  <li>QA engineering for optical transport and Ethernet services at Nokia (Network Infrastructure) — automated testing for cloud-native telecom software.</li>
-                  <li>Works across API and integration testing, service log analysis and CI triage to turn failures into reliable, repeatable checks.</li>
+                  <li>Automated testing for optical transport and Ethernet services — API checks, log analysis and CI triage.</li>
                 </ul>
-                <p class="xp-stack"><b>Python</b> · <b>Robot Framework</b> · REST APIs · Docker · Kubernetes · OpenShift · Git · Jenkins · DWDM / OTN</p>
+                <p class="xp-stack"><b>Python</b> · <b>Robot Framework</b> · Docker · Kubernetes · OpenShift · Jenkins</p>
               </article>
 
               <article class="xp-role">
@@ -727,7 +816,7 @@ main{position:relative;z-index:2}
             <p class="hop-idx">05 / Contact</p>
             <h2 class="hop-title" id="contact-title">Open a <span class="it">channel.</span></h2>
           </div>
-          <p class="hop-lead">Hiring for a Python, backend, QA/SDET or AI-ML role — or just want to compare notes on telecom QA? Write directly. It lands in my inbox.</p>
+          <p class="hop-lead">Hiring, collaborating or just saying hi — pick a topic, write a line, then slide the bar to send. It lands straight in my inbox.</p>
         </div>
 
         <div class="contact-stage rise">
@@ -772,7 +861,15 @@ main{position:relative;z-index:2}
                 <div class="field"><label for="f-name"><span>02</span>Name</label><input id="f-name" name="name" type="text" required maxlength="120" autocomplete="name" placeholder="Your name"></div>
                 <div class="field"><label for="f-email"><span>03</span>Email</label><input id="f-email" name="email" type="email" required maxlength="160" autocomplete="email" inputmode="email" placeholder="you@company.com"></div>
               </div>
-              <button class="form-submit" id="f-send" type="submit"><span class="fs-label">Send message</span><span class="fs-arrow" aria-hidden="true">↗</span></button>
+              <div class="slide" id="slide-send">
+                <div class="slide-track" id="slide-track" role="slider" tabindex="0" aria-label="Slide to send message" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Slide to send">
+                  <div class="slide-fill" id="slide-fill" aria-hidden="true"></div>
+                  <span class="slide-pct" id="slide-pct" aria-hidden="true">0%</span>
+                  <span class="slide-label" id="slide-label">Slide to send <span aria-hidden="true">→</span></span>
+                  <span class="slide-thumb" id="slide-thumb" aria-hidden="true"><span>→</span></span>
+                </div>
+                <p class="slide-hint" id="slide-hint">Drag the handle all the way right — or focus the bar and press End.</p>
+              </div>
               <p class="form-msg" id="form-msg" role="status" aria-live="polite">Delivered straight to rahulbomnalli@gmail.com.</p>
             </div>
           </form>
@@ -796,9 +893,45 @@ main{position:relative;z-index:2}
   var $ = function(id){ return document.getElementById(id); };
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // ── schematic cursor (fine pointers only; touch keeps native behaviour) ──
+  (function(){
+    if(!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var html = document.documentElement;
+    var ring = document.createElement('div'), dot = document.createElement('div');
+    ring.className = 'cursor'; ring.setAttribute('aria-hidden', 'true'); ring.innerHTML = '<span class="cursor-box"></span>';
+    dot.className = 'cursor-dot'; dot.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(ring); document.body.appendChild(dot);
+    html.classList.add('has-cursor');
+    var cx = -100, cy = -100, rx = -100, ry = -100, on = false, raf = 0, ease = reduced ? 1 : 0.22;
+    function render(){
+      raf = 0;
+      rx += (cx - rx) * ease; ry += (cy - ry) * ease;
+      ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+      dot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+      if(ease < 1 && (Math.abs(cx - rx) > 0.4 || Math.abs(cy - ry) > 0.4)) raf = requestAnimationFrame(render);
+    }
+    window.addEventListener('mousemove', function(e){
+      cx = e.clientX; cy = e.clientY;
+      if(!on){ on = true; rx = cx; ry = cy; ring.classList.add('is-on'); dot.classList.add('is-on'); render(); }
+      if(!raf) raf = requestAnimationFrame(render);
+    }, {passive:true});
+    document.addEventListener('mouseleave', function(){ on = false; ring.classList.remove('is-on'); dot.classList.remove('is-on'); });
+    document.addEventListener('mouseover', function(e){
+      var t = e.target;
+      if(!t || !t.closest) return;
+      var inTrack = !!t.closest('.slide-track');
+      ring.classList.toggle('is-text', !!t.closest('input:not([type=hidden]),textarea'));
+      ring.classList.toggle('is-drag', inTrack);
+      ring.classList.toggle('is-link', !inTrack && !!t.closest('a,button,[role=button],label,.packet,.topic,.copy-btn'));
+    }, {passive:true});
+    document.addEventListener('pointerdown', function(){ ring.classList.add('is-down'); }, {passive:true, capture:true});
+    document.addEventListener('pointerup', function(){ ring.classList.remove('is-down'); }, {passive:true, capture:true});
+    document.addEventListener('pointercancel', function(){ ring.classList.remove('is-down'); }, {passive:true, capture:true});
+  })();
+
   // ── Ambient score, click/scroll sound and haptics (no mute control by design) ──
   var ambient = $('ambient');
-  if(ambient) ambient.volume = 0.65;
+  if(ambient) ambient.volume = 0.42;
   function tryAmbient(){
     if(!ambient || !ambient.paused) return;
     try{
@@ -819,7 +952,7 @@ main{position:relative;z-index:2}
     try{
       actx = new AC();
       sfxBus = actx.createGain();
-      sfxBus.gain.value = 0.9;
+      sfxBus.gain.value = 0.55;
       sfxBus.connect(actx.destination);
       var len = Math.floor(actx.sampleRate * 0.6);
       noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
@@ -833,8 +966,17 @@ main{position:relative;z-index:2}
     if(c && c.state === 'suspended'){ try{ c.resume(); }catch(e){} }
     tryAmbient();
   }
-  function buzz(ms){
-    try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){}
+  function haptic(kind){
+    if(!navigator.vibrate) return;
+    try{
+      var p = kind === 'sent' ? [14, 36, 26]
+            : kind === 'err' ? [20, 36, 20]
+            : kind === 'tap' ? 12
+            : kind === 'send' ? [10, 30, 16]
+            : kind === 'scroll' ? 6
+            : 4;
+      navigator.vibrate(p);
+    }catch(e){}
   }
   function clickSound(){
     if(!actx || actx.state === 'closed' || !sfxBus) return;
@@ -844,13 +986,13 @@ main{position:relative;z-index:2}
     osc.frequency.setValueAtTime(840, t);
     osc.frequency.exponentialRampToValueAtTime(540, t + 0.07);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.08, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.045, t + 0.006);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
     osc.connect(g); g.connect(sfxBus); osc.start(t); osc.stop(t + 0.11);
     if(noiseBuf){
       var n = c.createBufferSource(), ng = c.createGain(), nf = c.createBiquadFilter();
       n.buffer = noiseBuf; nf.type = 'highpass'; nf.frequency.value = 1800;
-      ng.gain.setValueAtTime(0.045, t);
+      ng.gain.setValueAtTime(0.022, t);
       ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.028);
       n.connect(nf); nf.connect(ng); ng.connect(sfxBus); n.start(t); n.stop(t + 0.04);
     }
@@ -864,7 +1006,7 @@ main{position:relative;z-index:2}
     bp.frequency.exponentialRampToValueAtTime(dir > 0 ? 920 : 300, t + 0.34);
     var g = c.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.065, t + 0.07);
+    g.gain.exponentialRampToValueAtTime(0.04, t + 0.07);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
     src.connect(bp); bp.connect(g); g.connect(sfxBus);
     src.start(t, Math.random() * 0.4); src.stop(t + 0.42);
@@ -872,26 +1014,26 @@ main{position:relative;z-index:2}
   document.addEventListener('pointerdown', function(){
     wakeAudio(); clickSound();
     var now = performance.now();
-    if(now - lastBuzz > 90){ lastBuzz = now; buzz(9); }
+    if(now - lastBuzz > 90){ lastBuzz = now; haptic('tap'); }
   }, {passive:true, capture:true});
   document.addEventListener('keydown', function(e){
     if(e.repeat) return;
     wakeAudio();
-    if(e.key === 'Enter' || e.key === ' '){ clickSound(); buzz(9); }
+    if(e.key === 'Enter' || e.key === ' '){ clickSound(); haptic('tap'); }
   }, {passive:true});
   window.addEventListener('scroll', function(){
     var y = window.scrollY || 0, now = performance.now();
     if(Math.abs(y - lastY) < 2) return;
     var dir = y > lastY ? 1 : -1; lastY = y;
     if(actx && actx.state === 'running' && now - lastSwoosh > 280){ lastSwoosh = now; swoosh(dir); }
-    if(now - lastBuzz > 320){ lastBuzz = now; buzz(6); }
+    if(now - lastBuzz > 300){ lastBuzz = now; haptic('scroll'); }
   }, {passive:true});
 
   // ── Ask RB: grounded answers; backend endpoint stays empty until a worker is deployed ──
   var AI_ENDPOINT = '';
   var PROFILE_TEXT = [
     'Name: Rahul Bomnalli. Location: Bengaluru, Karnataka, India. Email: rahulbomnalli@gmail.com.',
-    'Current role: SW QA Engineer 1 at Nokia, Bengaluru (2026 - present). Works on automated testing for optical transport and Ethernet services at Nokia (Network Infrastructure); focus on test automation, API/integration testing, log analysis and quality for cloud-native telecom software.',
+    'Current role: SW QA Engineer 1 at Nokia, Bengaluru (2026 - present, full-time). Works on automated testing for optical transport and Ethernet services at Nokia.',
     'Previous role at Nokia: Student Intern, Nokia, Bengaluru, Sep 2025 - Jul 2026 (11 months, on-site). Engineered end-to-end Python and Robot Framework automation test suites for cloud-native telecom network functions; designed functional, integration and performance suites in Docker and Kubernetes containerized test beds; root-caused multi-service failures through log analysis and CI triage.',
     'Earlier experience: AI-ML Development Intern at Next24tech Technology & Services, Aug 2024 - Sep 2024, working on AI/ML systems for road lane detection and plant leaf disease detection. Coding & Programming Intern with Samsung Innovation Campus, Jun 2023 - Dec 2023, selected among 35 students; data structures, algorithms and Python data analysis; MAANG stock analysis project.',
     'Education: B.E. Electronics & Communication Engineering, B.N.M. Institute of Technology (BNMIT), Bengaluru, VTU, 2022 - 2026, CGPA 7.68.',
@@ -903,10 +1045,10 @@ main{position:relative;z-index:2}
   ].join('\n');
 
   var QA = [
-    {m:/nokia.*(intern|student)|(intern|student).*nokia|two (separate )?roles|both roles/i, a:'Rahul has two separate roles at Nokia in Bengaluru: Student Intern (Sep 2025 – Jul 2026) and now SW QA Engineer 1 (2026 – present). The internship focused on Python and Robot Framework automation suites for cloud-native telecom network functions; his current role covers automated testing for optical transport and Ethernet services.'},
+    {m:/nokia.*(intern|student)|(intern|student).*nokia|two (separate )?roles|both roles/i, a:'Rahul has two separate roles at Nokia in Bengaluru: Student Intern (Sep 2025 – Jul 2026) and now SW QA Engineer 1 (2026 – present). The internship focused on Python and Robot Framework test automation; his current role covers automated testing for optical transport and Ethernet services.'},
     {m:/open to|open for|hiring|hire|backend|sdet|ai-ml roles|looking for|opportunit|available for/i, a:'Yes — he is open to entry-level Python development, backend engineering, QA/SDET and AI-ML roles.'},
     {m:/experience|resume|cv|history|previous|past|\bintern\b|internship|next24|samsung|earlier/i, a:'Four roles so far: Student Intern at Nokia (Sep 2025 – Jul 2026) and now SW QA Engineer 1 at Nokia (2026 – present); AI-ML Development Intern at Next24tech (Aug–Sep 2024); and Coding & Programming Intern with Samsung Innovation Campus (Jun–Dec 2023, selected among 35 students).'},
-    {m:/nokia|current|now|role|title|job|doing|work/i, a:'Rahul is a SW QA Engineer 1 at Nokia in Bengaluru (2026 – present), working on automated testing for optical transport and Ethernet services. Before that, he was a Student Intern at Nokia (Sep 2025 – Jul 2026).'},
+    {m:/nokia|current|now|role|title|job|doing|work/i, a:'Rahul is a SW QA Engineer 1 at Nokia in Bengaluru (2026 – present), testing optical transport and Ethernet services. Before that, he was a Student Intern at Nokia (Sep 2025 – Jul 2026).'},
     {m:/automation|stack|tool|robot|python|framework|skill|tech/i, a:'His core stack is Python, Robot Framework, REST APIs, SQL, Docker, Kubernetes, OpenShift, Linux, Git, Jenkins/CI-CD and YAML, with log analysis and CI triage.'},
     {m:/docker|kube|container|cloud|ci|jenkins|pipeline/i, a:'At Nokia he works with Python, Robot Framework, Docker, Kubernetes, OpenShift, Linux, Git and Jenkins. During his Nokia internship he built functional, integration and performance suites in containerized test beds and triaged CI failures.'},
     {m:/log|debug|root|triage|bug|fail/i, a:'He root-causes complex multi-service failures by reading container logs and CI output, then works with developers to accelerate fixes.'},
@@ -1038,35 +1180,172 @@ main{position:relative;z-index:2}
     });
   }
 
-  // ── contact composer: FormSubmit AJAX with prefilled mailto fallback ──
-  var form = $('mail-form'), msg = $('form-msg'), sendBtn = $('f-send');
-  var sendLabel = sendBtn.querySelector('.fs-label');
-  var composeState = $('compose-state'), msgCount = $('msg-count');
+  // ── contact composer: slide-to-send, FormSubmit AJAX with prefilled mailto fallback ──
+  var form = $('mail-form'), msg = $('form-msg'), composeState = $('compose-state'), msgCount = $('msg-count');
   var nameEl = $('f-name'), emailEl = $('f-email'), msgEl = $('f-msg'), subjectEl = $('f-subject');
   var topicBtns = Array.prototype.slice.call(document.querySelectorAll('.topic'));
-  var activeTopic = 'Role', sending = false;
+  var slide = $('slide-send'), track = $('slide-track'), thumb = $('slide-thumb'), fill = $('slide-fill'), slideLabel = $('slide-label'), pctEl = $('slide-pct');
+  var activeTopic = 'Role', sending = false, sent = false;
+  var dragging = false, activePointer = null, downX = 0, startX = 0, curX = 0, maxX = 1, moved = false, tickStep = 0, labelTimer = 0, labelState = '';
+  var SLIDE_IDLE = 'Slide to send <span aria-hidden="true">→</span>';
+  var hintEl = $('slide-hint'), HINT_IDLE = hintEl ? hintEl.textContent : '';
+
+  function slideMax(){ maxX = Math.max(1, track.clientWidth - thumb.offsetWidth - 12); return maxX; }
+  function setSlideLabel(html, text){
+    slideLabel.innerHTML = html;
+    track.setAttribute('aria-valuetext', text || slideLabel.textContent.trim());
+  }
+  function labelFor(state){
+    if(state === labelState) return;
+    labelState = state;
+    if(state === 'idle') setSlideLabel(SLIDE_IDLE, 'Slide to send');
+    else if(state === 'sending') setSlideLabel('Sending…', 'Sending');
+    else if(state === 'sent') setSlideLabel('Sent ✓', 'Sent');
+  }
+  function paintSlide(px, animate){
+    slide.classList.toggle('is-dragging', !animate);
+    curX = Math.max(0, Math.min(maxX, px));
+    thumb.style.transform = 'translate3d(' + curX.toFixed(1) + 'px,0,0)';
+    fill.style.width = curX > 0 ? (curX + 6).toFixed(1) + 'px' : '0px';
+    var pct = Math.round(maxX ? (curX / maxX) * 100 : 0);
+    track.setAttribute('aria-valuenow', pct);
+    if(pctEl) pctEl.textContent = curX >= maxX * 0.97 ? 'Release to send' : pct + '%';
+  }
+  function resetSlide(){
+    clearTimeout(labelTimer);
+    slide.classList.remove('is-dragging','is-sending','is-sent');
+    slideMax(); paintSlide(0, true);
+    labelState = ''; labelFor('idle');
+    if(hintEl) hintEl.textContent = HINT_IDLE;
+    tickStep = 0;
+  }
+  function snapBack(label, hold){
+    clearTimeout(labelTimer);
+    slide.classList.remove('is-dragging','is-sending','is-sent');
+    paintSlide(0, true);
+    tickStep = 0;
+    if(label){
+      labelState = 'tmp';
+      setSlideLabel(label, label);
+      labelTimer = setTimeout(function(){ if(!sending && !sent && curX === 0) resetSlide(); }, hold || 2000);
+    } else { resetSlide(); }
+  }
+  function clearMsg(){
+    if(sending) return;
+    if(msg.classList.contains('err') || msg.classList.contains('ok')){ msg.className = 'form-msg'; msg.textContent = 'Delivered straight to rahulbomnalli@gmail.com.'; }
+  }
   function updateCount(){
     var n = msgEl.value.length;
     msgCount.textContent = n + (n === 1 ? ' character' : ' characters');
-    if(!sending && n > 0) composeState.textContent = 'Draft';
-    else if(!sending && composeState.textContent === 'Draft') composeState.textContent = 'New message';
+    if(sending) return;
+    if(n > 0){
+      clearMsg();
+      composeState.textContent = 'Draft';
+      if(sent){ sent = false; resetSlide(); }
+    } else if(composeState.textContent === 'Draft'){ composeState.textContent = 'New message'; }
+  }
+  function onFieldInput(){
+    if(sending) return;
+    clearMsg();
+    if(sent){ sent = false; resetSlide(); composeState.textContent = 'Draft'; }
   }
   msgEl.addEventListener('input', updateCount);
+  nameEl.addEventListener('input', onFieldInput);
+  emailEl.addEventListener('input', onFieldInput);
   topicBtns.forEach(function(b){
     b.addEventListener('click', function(){
       topicBtns.forEach(function(x){ x.classList.remove('is-on'); x.setAttribute('aria-pressed','false'); });
       b.classList.add('is-on'); b.setAttribute('aria-pressed','true');
       activeTopic = b.getAttribute('data-topic');
       subjectEl.value = 'Portfolio · ' + activeTopic + ' — Rahul Bomnalli';
-      if(!sending && composeState.textContent !== 'Sent ✓') composeState.textContent = msgEl.value.trim() ? 'Draft' : 'New message';
+      clearMsg();
+      if(!sending && composeState.textContent !== 'Sent ✓') composeState.textContent = (msgEl.value.trim() || nameEl.value.trim()) ? 'Draft' : 'New message';
     });
   });
-  form.addEventListener('submit', async function(e){
+
+  function endDrag(pointerId, cancelled){
+    if(!dragging) return;
+    dragging = false; activePointer = null;
+    try{ track.releasePointerCapture(pointerId); }catch(err){}
+    if(!cancelled && moved && curX >= maxX * 0.97){ trySend(); }
+    else { snapBack(); }
+  }
+  track.addEventListener('pointerdown', function(e){
+    if(sending || sent || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    clearTimeout(labelTimer);
+    activePointer = e.pointerId; dragging = true; moved = false; downX = e.clientX;
+    try{ track.setPointerCapture(e.pointerId); }catch(err){}
+    slide.classList.remove('is-sent'); slide.classList.add('is-dragging');
+    slideMax();
+    var rect = track.getBoundingClientRect();
+    var local = e.clientX - rect.left - 6 - thumb.offsetWidth / 2;
+    if(local > curX - 14 && local < curX + thumb.offsetWidth + 14){ startX = e.clientX - curX; }
+    else {
+      curX = Math.max(0, Math.min(maxX, local));
+      startX = e.clientX - curX;
+      paintSlide(curX, false);
+    }
+    tickStep = Math.floor((curX / maxX) * 3);
+    labelState = ''; labelFor('idle');
+    try{ track.focus({preventScroll:true}); }catch(err){}
     e.preventDefault();
-    if(sending) return;
-    sending = true;
+  });
+  track.addEventListener('pointermove', function(e){
+    if(!dragging || e.pointerId !== activePointer) return;
+    if(Math.abs(e.clientX - downX) > 4) moved = true;
+    paintSlide(e.clientX - startX, false);
+    var p = curX / maxX;
+    if(p > tickStep / 3 + 0.3 && p < 0.97){ tickStep = Math.floor(p * 3); haptic('tick'); }
+    if(p >= 0.97){ endDrag(e.pointerId, false); }
+  });
+  track.addEventListener('pointerup', function(e){ if(e.pointerId === activePointer) endDrag(e.pointerId, false); });
+  track.addEventListener('pointercancel', function(e){ if(e.pointerId === activePointer) endDrag(e.pointerId, true); });
+  track.addEventListener('lostpointercapture', function(e){ if(dragging && e.pointerId === activePointer) endDrag(e.pointerId, true); });
+  track.addEventListener('keydown', function(e){
+    if(sending || sent) return;
+    if(e.key === 'ArrowRight' || e.key === 'ArrowUp'){
+      e.preventDefault(); slideMax(); slide.classList.remove('is-dragging');
+      paintSlide(Math.min(maxX, curX + maxX / 5), true);
+      haptic('tick');
+      if(curX >= maxX * 0.99){ trySend(); }
+    } else if(e.key === 'ArrowLeft' || e.key === 'ArrowDown'){
+      e.preventDefault(); snapBack();
+    } else if(e.key === 'Home'){
+      e.preventDefault(); snapBack();
+    } else if(e.key === 'End' || e.key === 'Enter' || e.key === ' '){
+      e.preventDefault(); slideMax(); slide.classList.remove('is-dragging');
+      curX = maxX; paintSlide(maxX, true); trySend();
+    }
+  });
+  window.addEventListener('resize', function(){
+    if(dragging) return;
+    slideMax();
+    if(sending || sent){ curX = maxX; paintSlide(maxX, true); }
+    else if(curX === 0) { paintSlide(0, true); }
+    else { resetSlide(); }
+  });
+
+  function trySend(){
+    if(sending || sent) return;
+    if(!form.checkValidity()){
+      form.reportValidity();
+      msg.className = 'form-msg err';
+      msg.textContent = 'Add your name, email and a message — then slide to send.';
+      haptic('err');
+      snapBack('Fill the fields first', 2200);
+      return;
+    }
+    attemptSend();
+  }
+  async function attemptSend(){
+    sending = true; sent = false;
+    clearTimeout(labelTimer);
+    slide.classList.remove('is-dragging','is-sent'); slide.classList.add('is-sending');
+    slideMax(); curX = maxX; paintSlide(maxX, true);
+    labelState = ''; labelFor('sending');
+    composeState.textContent = 'Sending…';
     msg.className = 'form-msg'; msg.textContent = 'Sending…';
-    sendBtn.disabled = true; sendLabel.textContent = 'Sending…'; composeState.textContent = 'Sending…';
+    haptic('send');
     var payload = {
       name: nameEl.value.trim(), email: emailEl.value.trim(), message: msgEl.value.trim(),
       _subject: 'Portfolio · ' + activeTopic + ' — Rahul Bomnalli', _captcha: 'false', _template: 'table'
@@ -1078,19 +1357,40 @@ main{position:relative;z-index:2}
       });
       var j = await res.json();
       if(res.ok && (j.success === 'true' || j.success === true || j.message)){
+        sending = false; sent = true;
+        slide.classList.remove('is-sending'); slide.classList.add('is-sent');
+        paintSlide(maxX, true);
+        labelState = ''; labelFor('sent');
         msg.className = 'form-msg ok'; msg.textContent = '✓ Sent — it is in Rahul’s inbox.';
-        form.reset(); sending = false;
-        composeState.textContent = 'Sent ✓'; updateCount();
-      } else { throw new Error('submit failed'); }
+        form.reset();
+        subjectEl.value = 'Portfolio · ' + activeTopic + ' — Rahul Bomnalli';
+        composeState.textContent = 'Sent ✓';
+        updateCount();
+        if(hintEl) hintEl.textContent = 'Delivered — start typing to write another.';
+        haptic('sent');
+        return;
+      }
+      throw new Error('submit failed');
     }catch(err){
+      sending = false;
+      slide.classList.remove('is-sending','is-sent');
       var subject = encodeURIComponent('Portfolio · ' + activeTopic + ' — ' + payload.name);
       var body = encodeURIComponent(payload.message + '\n\nFrom: ' + payload.name + ' (' + payload.email + ')');
       msg.className = 'form-msg err';
       msg.innerHTML = 'Could not send from here — <a href="mailto:rahulbomnalli@gmail.com?subject=' + subject + '&body=' + body + '">open your email app to finish</a>.';
-      sending = false; composeState.textContent = 'Not sent';
+      composeState.textContent = 'Not sent';
+      haptic('err');
+      snapBack('Could not send — try again', 2200);
     }
-    sendBtn.disabled = false; sendLabel.textContent = 'Send message';
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(sending || sent) return;
+    slideMax(); slide.classList.remove('is-dragging');
+    curX = maxX; paintSlide(maxX, true);
+    trySend();
   });
+  resetSlide();
 })();
 </script>
 </body>
