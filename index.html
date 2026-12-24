@@ -371,12 +371,23 @@ byId("copy-draft").addEventListener("click",async()=>{
 const send=byId("send"),sendLabel=send.innerHTML;
 function resetSend(){send.disabled=false;send.innerHTML=sendLabel}
 window.addEventListener("pageshow",resetSend);
-byId("note").addEventListener("submit",e=>{
- if(send.disabled){e.preventDefault();return}
+byId("note").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(send.disabled)return;
  if(!note.value.trim()||Object.values(starters).some(t=>t.trim()===note.value.trim())){
-  e.preventDefault();note.setCustomValidity("Add your message before sending.");note.reportValidity();return
+  note.setCustomValidity("Add your message before sending.");note.reportValidity();return
  }
  send.disabled=true;send.textContent="Sending…";haptic(10);
+ try{
+  const res=await fetch("https://formsubmit.co/ajax/rahulbomnalli@gmail.com",{method:"POST",headers:{Accept:"application/json"},body:new FormData(e.target)});
+  const data=await res.json();
+  if(!res.ok||data.success==="false")throw new Error(data.message||"Send failed");
+  e.target.reset();lastStarter="";refreshNote();notice.textContent="Message sent!";
+ }catch(err){
+  notice.textContent="Could not send right now. Please email rahulbomnalli@gmail.com.";
+ }finally{
+  resetSend();
+ }
 });
 refreshNote();
 })();
