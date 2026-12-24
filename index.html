@@ -7,7 +7,7 @@
 <meta name="description" content="Rahul Bomnalli, Software QA Engineer 1 at Nokia, Bengaluru. Exploring optical networks, test automation, Python and practical software engineering. Experience, projects and certifications.">
 <meta name="theme-color" content="#F3F1EB">
 <meta name="color-scheme" content="light">
-<link rel="dns-prefetch" href="//formsubmit.co"><link rel="canonical" href="https://rahulbomnalli.is-a.dev/">
+<link rel="dns-prefetch" href="//api.web3forms.com"><link rel="canonical" href="https://rahulbomnalli.is-a.dev/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rahul Bomnalli — Software QA Engineer">
 <meta property="og:description" content="Software quality, optical networks and automation. Explore my work, projects and technical journey.">
@@ -261,8 +261,8 @@ input,textarea,select,.ask-form input,.compose input,.compose textarea{font-size
 <li><strong>AWS Cloud Practitioner Essentials</strong><span>AWS · course</span></li>
 </ul></details></div></div></div></div></section>
 <section class="section" id="contact" aria-labelledby="contact-title" tabindex="-1"><div class="wrap section-layout"><div class="section-left contact-side"><p class="eyebrow">06 / Contact</p><h2 id="contact-title">Open a <em>channel.</em></h2><div class="email-row"><a href="mailto:rahulbomnalli@gmail.com">rahulbomnalli@gmail.com</a><button type="button" class="copy" id="copy-email">Copy email</button></div><div class="contact-socials"><a class="link" href="https://www.linkedin.com/in/rahulbomnalli/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="link" href="https://github.com/rahulbomnalli" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
-<div class="section-right"><form class="compose" id="note" method="post" action="https://formsubmit.co/rahulbomnalli@gmail.com">
-<input type="hidden" name="_subject" id="subject" value="Portfolio message"><input type="text" class="honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="section-right"><form class="compose" id="note" method="post" action="https://api.web3forms.com/submit">
+<input type="hidden" name="access_key" value="20580b59-f448-46b4-8e58-d7f7a393c80c"><input type="hidden" name="subject" id="subject" value="Portfolio message"><input type="checkbox" class="honey" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 <fieldset class="subjects"><legend>Start a note</legend>
 <label><input type="radio" name="intent" value="Hello"><span>Say hello</span></label>
 <label><input type="radio" name="intent" value="Collaboration"><span>Collaborate</span></label>
@@ -275,7 +275,7 @@ input,textarea,select,.ask-form input,.compose input,.compose textarea{font-size
 <textarea id="message" name="message" required maxlength="600" rows="4" placeholder="Hi Rahul, I came across your work and…" aria-describedby="handoff"></textarea>
 <div class="note-row"><svg aria-hidden="true" viewBox="0 0 110 20" width="110" height="20"><path d="M0 10H108" stroke="var(--line)"/><path id="pulse-note" d="M0 10H22l5 -7 6 14 5 -7H67l4 -5 6 10 4 -5H106" stroke="var(--signal)" fill="none"/><circle cx="106" cy="10" r="2.5" fill="var(--signal)"/></svg><button type="button" id="copy-draft" class="copy">Copy note</button></div></div>
 <button class="button" type="submit" id="send" style="margin-top:12px">Send message <span aria-hidden="true">↗</span></button>
-<p id="handoff">FormSubmit will show your confirmation.</p><p id="notice" role="status"></p></form></div></div></section>
+<p id="handoff">Delivered directly to my inbox.</p><p id="notice" role="status"></p></form></div></div></section>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><span>© <span id="year">2026</span> Rahul Bomnalli · Bengaluru, India</span><div class="footer-links"><button type="button" id="haptic-toggle" class="haptic-toggle" aria-pressed="true" hidden>Haptics on</button><a href="https://github.com/rahulbomnalli" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/rahulbomnalli/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#main">Back to top ↑</a></div></div></footer>
 <script>
@@ -379,9 +379,9 @@ byId("note").addEventListener("submit",async e=>{
  }
  send.disabled=true;send.textContent="Sending…";haptic(10);
  try{
-  const res=await fetch("https://formsubmit.co/ajax/rahulbomnalli@gmail.com",{method:"POST",headers:{Accept:"application/json"},body:new FormData(e.target)});
+  const res=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:new FormData(e.target)});
   const data=await res.json();
-  if(!res.ok||data.success==="false")throw new Error(data.message||"Send failed");
+  if(!res.ok||!data.success)throw new Error(data.message||"Send failed");
   e.target.reset();lastStarter="";refreshNote();notice.textContent="Message sent!";
  }catch(err){
   notice.textContent="Could not send right now. Please email rahulbomnalli@gmail.com.";
